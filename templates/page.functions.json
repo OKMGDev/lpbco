@@ -87,6 +87,14 @@
             "button_style": "default"
           }
         },
+        "button_nQkpwL": {
+          "type": "button",
+          "settings": {
+            "button_label": "Christmas Function Pack",
+            "button_link": "https://cdn.shopify.com/s/files/1/0779/8125/3851/files/LPBCo._Christmas_Functions_Menu.pdf?v=1795580365",
+            "button_style": "default"
+          }
+        },
         "button_enquire_now": {
           "type": "button",
           "settings": {
@@ -102,6 +110,7 @@
         "subtitle_Y4FKHB",
         "textbox_9cKzyX",
         "button_C9Vb8A",
+        "button_nQkpwL",
         "button_enquire_now"
       ],
       "name": "Rich Text",
@@ -158,6 +167,8 @@
       "settings": {
         "image": "shopify://shop_images/008_41324211-fdf0-4292-b6e7-454b3421c2e9.jpg",
         "section_bg_color": "",
+        "text_color": "",
+        "layout": "split",
         "padding_top": 0,
         "padding_bottom": 52
       }
