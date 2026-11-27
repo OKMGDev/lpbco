@@ -95,6 +95,14 @@
             "button_style": "default"
           }
         },
+        "button_GKtm33": {
+          "type": "button",
+          "settings": {
+            "button_label": "Pizza Party Menu",
+            "button_link": "https://cdn.shopify.com/s/files/1/0779/8125/3851/files/LPBCo._Pizza_Party_Functions_Menu.jpg?v=1795745609",
+            "button_style": "default"
+          }
+        },
         "button_enquire_now": {
           "type": "button",
           "settings": {
@@ -111,6 +119,7 @@
         "textbox_9cKzyX",
         "button_C9Vb8A",
         "button_nQkpwL",
+        "button_GKtm33",
         "button_enquire_now"
       ],
       "name": "Rich Text",
