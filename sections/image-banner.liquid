@@ -8,12 +8,27 @@
   {%- if section.settings.background_type == 'single' -%}
     #Banner-{{ section.id }} {
       position: relative;
+      overflow: hidden;
       {%- if section.settings.background_image != blank -%}
         background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
       {%- endif -%}
+    }
+    #Banner-{{ section.id }} .banner__background-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #Banner-{{ section.id }} .banner__content {
+      position: relative;
+      z-index: 2;
     }
   {%- endif -%}
 
@@ -285,7 +300,37 @@
     </div>
   {%- endif -%}
 {%- else -%}
+  {%- liquid
+    assign background_video_url = blank
+    if section.settings.background_video_file != blank
+      for source in section.settings.background_video_file.sources
+        if source.format == 'mp4'
+          assign background_video_url = source.url
+          break
+        endif
+      endfor
+    endif
+    if background_video_url == blank
+      assign background_video_url = section.settings.background_video | strip
+    endif
+  -%}
   <div id="Banner-{{ section.id }}" class="banner banner--{{ section.settings.banner_type }}">
+    {%- if background_video_url != blank -%}
+      <video
+        class="banner__background-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        {%- if section.settings.background_image != blank -%}
+          poster="{{ section.settings.background_image | image_url: width: 2000 }}"
+        {%- endif -%}
+      >
+        <source src="{{ background_video_url }}" type="video/mp4">
+      </video>
+    {%- endif -%}
     <div class="banner__content">
       <div class="banner__box">
         {%- for block in section.blocks -%}
@@ -368,7 +413,19 @@
       "type": "image_picker",
       "id": "background_image",
       "label": "Background image",
-      "info": "Only used when Background type is set to Single image"
+      "info": "Used as the fallback/poster when Background type is Single image. Also shown if the video cannot play."
+    },
+    {
+      "type": "video",
+      "id": "background_video_file",
+      "label": "Background video",
+      "info": "Optional Shopify-hosted video. Used when Background type is Single image."
+    },
+    {
+      "type": "text",
+      "id": "background_video",
+      "label": "Background video URL",
+      "info": "Direct MP4 URL. Used if no Shopify video is selected. Background image remains the fallback/poster."
     },
     {
       "type": "range",
