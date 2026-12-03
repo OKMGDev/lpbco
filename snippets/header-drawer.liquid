@@ -285,6 +285,15 @@
                   endif
                 -%}
               </a>
+              {%- if customer and settings.leat_enabled -%}
+                <a
+                  href="/pages/rewards?leat-open=rewards"
+                  class="menu-drawer__account menu-drawer__rewards link focus-inset h5 medium-hide large-up-hide"
+                  rel="nofollow"
+                >
+                  Rewards
+                </a>
+              {%- endif -%}
             {%- endif -%}
             {%- if localization.available_countries or localization.available_languages -%}
               <div class="menu-drawer__localization header-localization">

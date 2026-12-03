@@ -185,6 +185,15 @@
       {% render 'header-search', input_id: 'Search-In-Modal' %} 
 
         {%- if shop.customer_accounts_enabled -%}
+          {%- if customer and settings.leat_enabled -%}
+            <a
+              href="/pages/rewards?leat-open=rewards"
+              class="header__icon header__icon--rewards link focus-inset small-hide"
+              rel="nofollow"
+            >
+              <span class="header__rewards-label">Rewards</span>
+            </a>
+          {%- endif -%}
           <a
             href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
             class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"

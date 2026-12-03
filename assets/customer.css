@@ -463,6 +463,18 @@
   align-items: center;
 }
 
+.account-loyalty {
+  margin-top: 3.2rem;
+}
+
+.account-loyalty p {
+  margin: 0.8rem 0 1.6rem;
+}
+
+.account-loyalty .button {
+  display: inline-flex;
+}
+
 .account a .svg-wrapper {
   width: 1.5rem;
   margin-bottom: -0.03rem;

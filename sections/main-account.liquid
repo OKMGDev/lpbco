@@ -146,6 +146,16 @@
       <a href="{{ routes.account_addresses_url }}">
         {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
       </a>
+
+      {%- if settings.leat_enabled -%}
+        <div class="account-loyalty">
+          <h2>Long Point Rewards</h2>
+          <p>Check your points, tiers, and redeemable rewards.</p>
+          <a class="button button--orange" href="/pages/rewards?leat-open=rewards">
+            View rewards
+          </a>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
