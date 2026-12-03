@@ -1,6 +1,6 @@
 {%- liquid
-  assign show_for_customers = section.settings.show_for_logged_in
-  if customer and show_for_customers == false
+  # Logged-in customers use native Leat Pulse; never show this popup over it.
+  if customer
     assign hide_popup = true
   else
     assign hide_popup = false
@@ -68,9 +68,16 @@
 
         <div class="loyalty-popup__actions">
           {%- if section.settings.primary_label != blank -%}
+            {%- liquid
+              assign primary_href = section.settings.primary_link
+              if primary_href == blank
+                assign primary_href = '/pages/rewards?leat-open=signup'
+              endif
+            -%}
             <a
               class="button button--orange loyalty-popup__primary"
-              href="{{ section.settings.primary_link | default: '/pages/rewards?leat-open=signup' }}"
+              href="{{ primary_href }}"
+              data-lpbc-leat-cta="signup"
             >
               {{ section.settings.primary_label }}
             </a>
@@ -225,7 +232,7 @@
       "type": "url",
       "id": "primary_link",
       "label": "Primary button link",
-      "info": "Use /pages/rewards?leat-open=signup to send visitors to account signup/login (Leat widget opens when logged in)"
+      "info": "Default /pages/rewards?leat-open=signup dismisses this popup and sends guests to Shopify account login (return_to=/pages/rewards). Logged-in visitors use Leat Pulse instead."
     },
     {
       "type": "text",
@@ -252,7 +259,8 @@
       "type": "checkbox",
       "id": "show_for_logged_in",
       "label": "Show to logged-in customers",
-      "default": false
+      "default": false,
+      "info": "Ignored: logged-in customers always use Leat Pulse and never see this popup."
     }
   ],
   "presets": [

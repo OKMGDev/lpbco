@@ -14,8 +14,6 @@
   };
 
   const config = () => (window.LPBCLeat && window.LPBCLeat.config) || {};
-  let previouslyFocused = null;
-  let focusTrapHandler = null;
 
   function normalizeMode(mode) {
     if (MODES.has(mode)) return mode;
@@ -39,13 +37,13 @@
     return Boolean(config().loggedIn);
   }
 
-  function isLeatReady() {
+  function isLeatActive() {
     const sdk = window.LeatSDK;
     if (!sdk) return false;
     if (typeof sdk.isLoyaltyProgramActive === 'function' && !sdk.isLoyaltyProgramActive()) {
       return false;
     }
-    return typeof sdk.renderWidget === 'function';
+    return true;
   }
 
   function dismissHomepagePopup() {
@@ -73,178 +71,150 @@
     window.location.href = accountUrl(mode);
   }
 
-  function ensureHost() {
-    let host = document.getElementById('lpbc-leat-host');
-    if (host) return host;
-
-    host = document.createElement('div');
-    host.id = 'lpbc-leat-host';
-    host.className = 'lpbc-leat';
-    host.hidden = true;
-    host.setAttribute('aria-hidden', 'true');
-    host.innerHTML = `
-      <div class="lpbc-leat__backdrop" data-lpbc-leat-close></div>
-      <div
-        class="lpbc-leat__panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="lpbc-leat-title"
-        tabindex="-1"
-      >
-        <button type="button" class="lpbc-leat__close" data-lpbc-leat-close aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-        <h2 id="lpbc-leat-title" class="lpbc-leat__title">Your rewards</h2>
-        <div class="lpbc-leat__meta">
-          <div class="lpbc-leat__points" data-lpbc-leat-points></div>
-          <div class="lpbc-leat__tier" data-lpbc-leat-tier></div>
-        </div>
-        <div class="lpbc-leat__widget" data-lpbc-leat-widget></div>
-      </div>
-    `;
-    document.body.appendChild(host);
-
-    host.addEventListener('click', (event) => {
-      if (event.target.closest('[data-lpbc-leat-close]')) {
-        closeModal();
-      }
-    });
-
-    return host;
-  }
-
-  function getFocusable(container) {
-    return [...container.querySelectorAll(
-      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-    )].filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
-  }
-
-  function trapFocus(panel) {
-    releaseFocusTrap();
-    focusTrapHandler = (event) => {
-      if (event.key !== 'Tab') return;
-      const focusable = getFocusable(panel);
-      if (!focusable.length) {
-        event.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', focusTrapHandler);
-  }
-
-  function releaseFocusTrap() {
-    if (focusTrapHandler) {
-      document.removeEventListener('keydown', focusTrapHandler);
-      focusTrapHandler = null;
-    }
-  }
-
-  function closeModal() {
-    const host = document.getElementById('lpbc-leat-host');
-    if (!host || host.hidden) return;
-
-    host.hidden = true;
-    host.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('lpbc-leat-open');
-    releaseFocusTrap();
-
-    if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-      previouslyFocused.focus();
-    }
-    previouslyFocused = null;
-  }
-
-  function openModal() {
-    const host = ensureHost();
-    const panel = host.querySelector('.lpbc-leat__panel');
-    const widgetHost = host.querySelector('[data-lpbc-leat-widget]');
-    const pointsHost = host.querySelector('[data-lpbc-leat-points]');
-    const tierHost = host.querySelector('[data-lpbc-leat-tier]');
-    const sdk = window.LeatSDK;
-
-    previouslyFocused = document.activeElement;
-    dismissHomepagePopup();
-
-    if (pointsHost) pointsHost.innerHTML = '';
-    if (tierHost) tierHost.innerHTML = '';
-    if (widgetHost) widgetHost.innerHTML = '';
-
+  function stripOpenParam() {
     try {
-      if (pointsHost && typeof sdk.renderCustomerPoints === 'function') {
-        sdk.renderCustomerPoints(pointsHost);
-      }
-      if (tierHost && typeof sdk.renderCustomerTier === 'function') {
-        sdk.renderCustomerTier(tierHost);
-      }
-      if (widgetHost && typeof sdk.renderWidget === 'function') {
-        sdk.renderWidget('rewards', widgetHost);
-      }
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has(OPEN_PARAM)) return;
+      url.searchParams.delete(OPEN_PARAM);
+      const qs = url.searchParams.toString();
+      const next = url.pathname + (qs ? `?${qs}` : '') + url.hash;
+      window.history.replaceState({}, '', next);
     } catch (e) {
-      closeModal();
-      if (!window.location.pathname.includes('/pages/rewards')) {
-        window.location.href = config().rewardsPath || FALLBACK_PATH;
+      // ignore
+    }
+  }
+
+  function getPulseEl() {
+    return document.querySelector('leat-pulse');
+  }
+
+  function findExpandControl(pulse) {
+    const roots = [];
+    if (pulse.shadowRoot) roots.push(pulse.shadowRoot);
+    roots.push(pulse);
+
+    const selectors = [
+      'button[aria-label="Expand rewards"]',
+      'button.pl-handle',
+      'button[aria-label*="Expand" i]',
+      'button[aria-expanded="false"]',
+    ];
+
+    for (const root of roots) {
+      for (const sel of selectors) {
+        try {
+          const el = root.querySelector(sel);
+          if (el) return { el, root: root === pulse ? 'light' : 'shadow' };
+        } catch (e) {
+          // Some browsers reject case-insensitive attribute selectors.
+        }
       }
+    }
+    return null;
+  }
+
+  function logPulseInspection(pulse, match) {
+    const shadowButtons = pulse.shadowRoot
+      ? [...pulse.shadowRoot.querySelectorAll('button, [role="button"], a')].map((el) => ({
+          tag: el.tagName,
+          className: String(el.className || '').slice(0, 80),
+          ariaLabel: el.getAttribute('aria-label'),
+          ariaExpanded: el.getAttribute('aria-expanded'),
+          text: (el.textContent || '').trim().slice(0, 60),
+        }))
+      : [];
+
+    console.info('[LPBCLeat] Pulse inspection', {
+      shadowOpen: Boolean(pulse.shadowRoot),
+      lightChildCount: pulse.children.length,
+      methods: Object.getOwnPropertyNames(Object.getPrototypeOf(pulse)).filter(
+        (name) => typeof pulse[name] === 'function'
+      ),
+      shadowButtons,
+      expandControl: match
+        ? {
+            root: match.root,
+            tag: match.el.tagName,
+            className: String(match.el.className || '').slice(0, 80),
+            ariaLabel: match.el.getAttribute('aria-label'),
+            ariaExpanded: match.el.getAttribute('aria-expanded'),
+          }
+        : null,
+    });
+  }
+
+  function expandPulse() {
+    const pulse = getPulseEl();
+    if (!pulse) {
+      console.info('[LPBCLeat] <leat-pulse> not found');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return false;
     }
 
-    host.hidden = false;
-    host.setAttribute('aria-hidden', 'false');
-    document.documentElement.classList.add('lpbc-leat-open');
+    const match = findExpandControl(pulse);
+    logPulseInspection(pulse, match);
 
-    if (panel) {
-      panel.focus();
-      trapFocus(panel);
+    if (!match) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return false;
     }
 
+    if (match.el.getAttribute('aria-expanded') !== 'true') {
+      match.el.click();
+    }
     return true;
+  }
+
+  function removeLegacyHost() {
+    const host = document.getElementById('lpbc-leat-host');
+    if (!host) return;
+    host.remove();
+    document.documentElement.classList.remove('lpbc-leat-open');
+  }
+
+  function fallbackToRewardsPage() {
+    if (!window.location.pathname.includes('/pages/rewards')) {
+      window.location.href = config().rewardsPath || FALLBACK_PATH;
+    }
   }
 
   function openLeat(mode) {
     const target = normalizeMode(mode);
 
-    if (!isLeatReady()) {
-      if (!window.location.pathname.includes('/pages/rewards')) {
-        window.location.href = config().rewardsPath || FALLBACK_PATH;
-      }
+    if (!isLeatActive()) {
+      fallbackToRewardsPage();
       return;
     }
 
+    // Guests: dismiss homepage popup, then Shopify customer accounts (same as Pulse Join).
     if (!isLoggedIn()) {
-      if (target === 'signup' || target === 'login') {
-        redirectToAccount(target);
+      redirectToAccount(target === 'login' ? 'login' : 'signup');
+      return;
+    }
+
+    // Logged-in: expand native Pulse. Never render #lpbc-leat-host.
+    removeLegacyHost();
+    if (getPulseEl()) {
+      expandPulse();
+      return;
+    }
+
+    // Pulse may still be mounting — retry briefly, then scroll only.
+    let attempts = 0;
+    const maxAttempts = 25;
+    const timer = window.setInterval(() => {
+      attempts += 1;
+      if (getPulseEl()) {
+        window.clearInterval(timer);
+        expandPulse();
         return;
       }
-      // Logged-out "rewards" → static rewards page (redeem needs an account).
-      if (!window.location.pathname.includes('/pages/rewards')) {
-        window.location.href = config().rewardsPath || FALLBACK_PATH;
+      if (attempts >= maxAttempts) {
+        window.clearInterval(timer);
+        console.info('[LPBCLeat] <leat-pulse> still missing after wait');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      return;
-    }
-
-    // Logged-in visitors: points, tier, and rewards in the modal.
-    if (!openModal()) return;
-
-    // If SDK needs a tick after inject, retry once.
-    window.setTimeout(() => {
-      const widgetHost = document.querySelector('#lpbc-leat-host [data-lpbc-leat-widget]');
-      if (widgetHost && !widgetHost.childElementCount && window.LeatSDK?.renderWidget) {
-        try {
-          window.LeatSDK.renderWidget('rewards', widgetHost);
-        } catch (e) {
-          // keep modal shell visible
-        }
-      }
-    }, 300);
+    }, 100);
   }
 
   document.addEventListener(
@@ -275,27 +245,22 @@
     true
   );
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      const host = document.getElementById('lpbc-leat-host');
-      if (host && !host.hidden) {
-        event.preventDefault();
-        closeModal();
-      }
-    }
-  });
-
   document.addEventListener('DOMContentLoaded', () => {
-    ensureHost();
+    // Keep legacy host out of the DOM whenever Pulse is present (or expected).
+    if (getPulseEl() || isLeatActive()) {
+      removeLegacyHost();
+    }
+
     const params = new URLSearchParams(window.location.search);
     const autoMode = params.get(OPEN_PARAM);
     if (autoMode && (MODES.has(autoMode) || LEGACY_TO_MODE[autoMode])) {
       openLeat(autoMode);
+      stripOpenParam();
     }
   });
 
   window.LPBCLeat = Object.assign(window.LPBCLeat || {}, {
     open: openLeat,
-    close: closeModal,
+    close: removeLegacyHost,
   });
 })();
