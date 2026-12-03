@@ -15,18 +15,26 @@
 <div class="rewards-levels-section section-{{ section.id }}-padding" id="RewardsLevels-{{ section.id }}">
   <div class="page-width">
     {%- if section.settings.button_label != blank -%}
-      <div class="rewards-levels__cta">
-        <a
-          {% if section.settings.button_link == blank %}
-            role="link" aria-disabled="true"
-          {% else %}
-            href="{{ section.settings.button_link }}"
-          {% endif %}
-          class="button {{ section.settings.button_style }}"
-        >
-          {{- section.settings.button_label | escape -}}
-        </a>
-      </div>
+      {%- liquid
+        assign hide_signup_cta = false
+        if customer and section.settings.button_link contains 'leat-open=signup'
+          assign hide_signup_cta = true
+        endif
+      -%}
+      {%- unless hide_signup_cta -%}
+        <div class="rewards-levels__cta">
+          <a
+            {% if section.settings.button_link == blank %}
+              role="link" aria-disabled="true"
+            {% else %}
+              href="{{ section.settings.button_link }}"
+            {% endif %}
+            class="button {{ section.settings.button_style }}"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        </div>
+      {%- endunless -%}
     {%- endif -%}
 
     <div class="rewards-levels__table-wrap">

@@ -81,16 +81,24 @@
           {%- endif -%}
 
           {%- if block.settings.button_label != blank -%}
-            <a
-              {% if block.settings.button_link == blank %}
-                role="link" aria-disabled="true"
-              {% else %}
-                href="{{ block.settings.button_link }}"
-              {% endif %}
-              class="button {{ block.settings.button_style }}"
-            >
-              {{- block.settings.button_label | escape -}}
-            </a>
+            {%- liquid
+              assign hide_signup_cta = false
+              if customer and block.settings.button_link contains 'leat-open=signup'
+                assign hide_signup_cta = true
+              endif
+            -%}
+            {%- unless hide_signup_cta -%}
+              <a
+                {% if block.settings.button_link == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.button_link }}"
+                {% endif %}
+                class="button {{ block.settings.button_style }}"
+              >
+                {{- block.settings.button_label | escape -}}
+              </a>
+            {%- endunless -%}
           {%- endif -%}
         </article>
       {%- endfor -%}

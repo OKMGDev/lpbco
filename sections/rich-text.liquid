@@ -82,17 +82,33 @@
             {%- assign buttons_wrapper_open = true -%}
           {%- endunless -%}
           {%- if block.settings.button_label != blank -%}
-            <a
-              {% if block.settings.button_link == blank %}
-                role="link" aria-disabled="true"
-              {% else %}
-                href="{{ block.settings.button_link }}"
-              {% endif %}
-              class="button{% if block.settings.button_style != blank and block.settings.button_style != 'default' %} {{ block.settings.button_style }}{% endif %}"
-              {{ block.shopify_attributes }}
-            >
-              {{- block.settings.button_label | escape -}}
-            </a>
+            {%- liquid
+              assign hide_signup_cta = false
+              if customer and block.settings.button_link contains 'leat-open=signup'
+                assign hide_signup_cta = true
+              endif
+            -%}
+            {%- unless hide_signup_cta -%}
+              <a
+                {% if block.settings.button_link == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ block.settings.button_link }}"
+                {% endif %}
+                class="button{% if block.settings.button_style != blank and block.settings.button_style != 'default' %} {{ block.settings.button_style }}{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{- block.settings.button_label | escape -}}
+              </a>
+            {%- else -%}
+              <a
+                href="/pages/rewards?leat-open=rewards"
+                class="button{% if block.settings.button_style != blank and block.settings.button_style != 'default' %} {{ block.settings.button_style }}{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                View rewards
+              </a>
+            {%- endunless -%}
           {%- endif -%}
         {%- else -%}
           {%- if buttons_wrapper_open -%}
