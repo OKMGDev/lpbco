@@ -37,11 +37,19 @@
       {%- endunless -%}
     {%- endif -%}
 
+    {%- liquid
+      assign show_level_column = false
+      if section.settings.col_level != blank
+        assign show_level_column = true
+      endif
+    -%}
     <div class="rewards-levels__table-wrap">
-      <table class="rewards-levels__table">
+      <table class="rewards-levels__table{% unless show_level_column %} rewards-levels__table--no-level{% endunless %}">
         <thead>
           <tr>
-            <th scope="col">{{ section.settings.col_level }}</th>
+            {%- if show_level_column -%}
+              <th scope="col">{{ section.settings.col_level }}</th>
+            {%- endif -%}
             <th scope="col">{{ section.settings.col_reward }}</th>
             <th scope="col">{{ section.settings.col_points }}</th>
           </tr>
@@ -53,11 +61,13 @@
               style="--level-bg: {{ block.settings.background }}; --level-color: {{ block.settings.text_color }};"
               {{ block.shopify_attributes }}
             >
-              <th scope="row" class="rewards-levels__level">
-                {%- if block.settings.show_level_label -%}
-                  {{ block.settings.tier }}
-                {%- endif -%}
-              </th>
+              {%- if show_level_column -%}
+                <th scope="row" class="rewards-levels__level">
+                  {%- if block.settings.show_level_label -%}
+                    {{ block.settings.tier }}
+                  {%- endif -%}
+                </th>
+              {%- endif -%}
               <td class="rewards-levels__reward">
                 <span class="rewards-levels__reward-main">{{ block.settings.reward }}</span>
                 {%- if block.settings.reward_note != blank -%}
@@ -83,6 +93,7 @@
       "type": "text",
       "id": "col_level",
       "label": "Level column heading",
+      "info": "Leave blank to hide the Reward level column.",
       "default": "Reward level"
     },
     {

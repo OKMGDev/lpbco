@@ -94,7 +94,7 @@
         "textbox_how_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Fancy a free pint? Maybe a serve of fries to go with it? How about free shipping Australia wide to enjoy our award-winning brews at home?</p>"
+            "textbox": "<p>Fancy $5, $10 or $20 off your next online order? How about free shipping within WA to enjoy our award-winning brews at home?</p>"
           }
         },
         "textbox_how_2": {
@@ -197,7 +197,7 @@
         "textbox_perks_2": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Oh, and you can forget the spam, our emails will be as legendary as our brews \u2013 cheeky, memorable and totally worth your time!</p>"
+            "textbox": "<p>Oh, and you can forget the spam, our emails will be as legendary as our brews \u2013 memorable and totally worth your time!</p>"
           }
         }
       },
@@ -251,7 +251,7 @@
           "type": "perk",
           "settings": {
             "icon_asset": "rewards-perk-free.svg",
-            "label": "Free pints, free merch & more free things!"
+            "label": "$5, $10 & $20 off rewards"
           }
         },
         "perk_member": {
@@ -393,6 +393,7 @@
     },
     "rich_text_tiers_intro": {
       "type": "rich-text",
+      "disabled": true,
       "blocks": {
         "textbox_tiers": {
           "type": "textbox",
@@ -534,6 +535,7 @@
       ],
       "name": "Rewards Tiers Table",
       "settings": {
+        "show_section": false,
         "corner_label": "Tier bonuses",
         "padding_top": 24,
         "padding_bottom": 40
@@ -542,10 +544,10 @@
     "rewards_levels_table": {
       "type": "rewards-levels-table",
       "blocks": {
-        "level_bronze_1": {
+        "level_off_5": {
           "type": "level",
           "settings": {
-            "tier": "Bronze",
+            "tier": "",
             "show_level_label": false,
             "reward": "$5 OFF",
             "reward_note": "(Online only)",
@@ -554,104 +556,39 @@
             "text_color": "#373737"
           }
         },
-        "level_bronze_2": {
+        "level_off_10": {
           "type": "level",
           "settings": {
-            "tier": "Bronze",
+            "tier": "",
             "show_level_label": false,
-            "reward": "FREE SERVE OF FRIES",
-            "reward_note": "(In-store only)",
-            "points": "500",
-            "background": "#C6968B",
-            "text_color": "#373737"
-          }
-        },
-        "level_bronze_3": {
-          "type": "level",
-          "settings": {
-            "tier": "Bronze",
-            "show_level_label": true,
-            "reward": "FREE PINT OF CORE RANGE BEER",
-            "reward_note": "(In-store only)",
-            "points": "600",
-            "background": "#C6968B",
-            "text_color": "#373737"
-          }
-        },
-        "level_bronze_4": {
-          "type": "level",
-          "settings": {
-            "tier": "Bronze",
-            "show_level_label": false,
-            "reward": "$25 DISCOUNT WHEN YOU SPEND $100 OR MORE",
-            "reward_note": "(In-store or online)",
-            "points": "2000",
-            "background": "#C6968B",
-            "text_color": "#373737"
-          }
-        },
-        "level_bronze_5": {
-          "type": "level",
-          "settings": {
-            "tier": "Bronze",
-            "show_level_label": false,
-            "reward": "FREE CHEEKY T-SHIRT",
+            "reward": "$10 OFF",
             "reward_note": "(Online only)",
-            "points": "3000",
+            "points": "800",
             "background": "#C6968B",
             "text_color": "#373737"
           }
         },
-        "level_silver": {
+        "level_off_20": {
           "type": "level",
           "settings": {
-            "tier": "Silver",
-            "show_level_label": true,
-            "reward": "$75 DISCOUNT WHEN YOU SPEND $150 OR MORE",
-            "reward_note": "(In-store or online)",
-            "points": "4000",
-            "background": "#F0E7D8",
-            "text_color": "#373737"
-          }
-        },
-        "level_gold": {
-          "type": "level",
-          "settings": {
-            "tier": "Gold",
-            "show_level_label": true,
-            "reward": "PARTY STARTER - 1 CUBE OF XPA + 1 CUBE OF HAZY PALE",
+            "tier": "",
+            "show_level_label": false,
+            "reward": "$20 OFF",
             "reward_note": "(Online only)",
-            "points": "5000",
-            "background": "#FBAE47",
+            "points": "1600",
+            "background": "#C6968B",
             "text_color": "#373737"
-          }
-        },
-        "level_platinum": {
-          "type": "level",
-          "settings": {
-            "tier": "Platinum",
-            "show_level_label": true,
-            "reward": "$150 DISCOUNT WITH NO MINIMUM SPEND",
-            "reward_note": "(In-store or online)",
-            "points": "8000",
-            "background": "#252831",
-            "text_color": "#FFFFFF"
           }
         }
       },
       "block_order": [
-        "level_bronze_1",
-        "level_bronze_2",
-        "level_bronze_3",
-        "level_bronze_4",
-        "level_bronze_5",
-        "level_silver",
-        "level_gold",
-        "level_platinum"
+        "level_off_5",
+        "level_off_10",
+        "level_off_20"
       ],
       "name": "Rewards Levels Table",
       "settings": {
-        "col_level": "Reward level",
+        "col_level": "",
         "col_reward": "Customer rewards",
         "col_points": "No. of points",
         "button_label": "Sign up now",

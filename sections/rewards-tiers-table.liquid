@@ -1,3 +1,4 @@
+{%- if section.settings.show_section -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -76,6 +77,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -83,6 +85,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show tier bonuses table",
+      "info": "Hide until Leat tier thresholds are confirmed.",
+      "default": true
+    },
     {
       "type": "text",
       "id": "corner_label",
