@@ -11,6 +11,12 @@
     }
   }
 
+  #CardsGrid-{{ section.id }} {
+    {%- if section.settings.background_color != blank -%}
+      background-color: {{ section.settings.background_color }};
+    {%- endif -%}
+  }
+
   #CardsGrid-{{ section.id }} .cards-grid__card {
     background-color: {{ section.settings.card_background_color }};
     color: {{ section.settings.card_text_color }};
@@ -42,6 +48,15 @@
               | image_url: width: 240
               | image_tag: loading: 'lazy', alt: block.settings.bg_icon.alt, class: 'cards-grid__card-bg-icon'
             }}
+          {%- elsif block.settings.bg_icon_asset != blank -%}
+            <img
+              src="{{ block.settings.bg_icon_asset | asset_url }}"
+              alt=""
+              loading="lazy"
+              class="cards-grid__card-bg-icon"
+              width="124"
+              height="105"
+            >
           {%- endif -%}
 
           {%- if block.settings.image != blank -%}
@@ -78,6 +93,11 @@
     {
       "type": "header",
       "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background"
     },
     {
       "type": "color",
@@ -154,6 +174,11 @@
           "type": "image_picker",
           "id": "bg_icon",
           "label": "Background Icon"
+        },
+        {
+          "type": "text",
+          "id": "bg_icon_asset",
+          "label": "Background icon asset filename"
         }
       ]
     }

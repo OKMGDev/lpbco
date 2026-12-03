@@ -1,0 +1,724 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner_rewards": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_rewards": {
+          "type": "heading",
+          "settings": {
+            "heading": "Long Point Rewards"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rewards"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "background_type": "single",
+        "background_image": "shopify://shop_images/NixonxLongPoint71.jpg",
+        "overlay_opacity": 30,
+        "banner_type": "inner-pages",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "transition_type": "fade"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_signup": {
+      "type": "rich-text",
+      "blocks": {
+        "title_signup": {
+          "type": "title",
+          "settings": {
+            "title": "sign up for <span class=\"text-bg green\">long point rewards</span>",
+            "title_size": "smaller"
+          }
+        },
+        "textbox_signup": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>Earn 2 points per $1 and unlock free pints and free WA-wide shipping on our craft beers.</p>"
+          }
+        },
+        "button_signup": {
+          "type": "button",
+          "settings": {
+            "button_label": "Sign up",
+            "button_link": "/pages/rewards?leat-open=signup",
+            "button_style": "button--orange"
+          }
+        }
+      },
+      "block_order": [
+        "title_signup",
+        "textbox_signup",
+        "button_signup"
+      ],
+      "name": "Rich Text",
+      "settings": {
+        "custom_class": "",
+        "content_max_width": 900,
+        "background_color": "#ffffff",
+        "accent_color": "",
+        "padding_top": 100,
+        "padding_bottom": 72
+      }
+    },
+    "rich_text_how": {
+      "type": "rich-text",
+      "blocks": {
+        "title_how": {
+          "type": "title",
+          "settings": {
+            "title": "HOW  <span class=\"text-bg green\">IT WORKS</span>",
+            "title_size": "smaller"
+          }
+        },
+        "textbox_how_1": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>Fancy a free pint? Maybe a serve of fries to go with it? How about free shipping Australia wide to enjoy our award-winning brews at home?</p>"
+          }
+        },
+        "textbox_how_2": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>Well... all of this can be yours when you sign up to Long Point Rewards and start earning 2 points for every $1 you spend with us!</p><p>It's our way of saying CHEERS for being a valued customer.</p><p>It's as simple at that... we want to reward you, for rewarding us.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_how",
+        "textbox_how_1",
+        "textbox_how_2"
+      ],
+      "name": "Rich Text",
+      "settings": {
+        "custom_class": "rewards-how-it-works",
+        "content_max_width": 820,
+        "background_color": "#F0E7D8",
+        "accent_color": "",
+        "padding_top": 100,
+        "padding_bottom": 36
+      }
+    },
+    "cards_grid_how": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_signup": {
+          "type": "card",
+          "settings": {
+            "title": "Sign up for free",
+            "textbox": "<p>Sign up with your email address, plus earn extra points when you complete your profile in your account, including your date of birth and gender.</p>",
+            "background_color": "#53BCAE",
+            "text_color": "#ffffff",
+            "bg_icon_asset": "rewards-step-signup.svg"
+          }
+        },
+        "card_earn": {
+          "type": "card",
+          "settings": {
+            "title": "Earn points",
+            "textbox": "<p>Earn 2 points for every $1 you spend with us both online and at Long Point Brewing Co.</p>",
+            "background_color": "#53BCAE",
+            "text_color": "#ffffff",
+            "bg_icon_asset": "rewards-step-earn.svg"
+          }
+        },
+        "card_rewarded": {
+          "type": "card",
+          "settings": {
+            "title": "Get rewarded",
+            "textbox": "<p>Use your points to redeem Long Point Rewards online or at Long Point Brewing Co.</p>",
+            "background_color": "#53BCAE",
+            "text_color": "#ffffff",
+            "bg_icon_asset": "rewards-step-reward.svg"
+          }
+        },
+        "card_upgrade": {
+          "type": "card",
+          "settings": {
+            "title": "Upgrade",
+            "textbox": "<p>Advance to the next Long Point Tier for even more legendary benefits.</p>",
+            "background_color": "#53BCAE",
+            "text_color": "#ffffff",
+            "bg_icon_asset": "rewards-step-upgrade.svg"
+          }
+        }
+      },
+      "block_order": [
+        "card_signup",
+        "card_earn",
+        "card_rewarded",
+        "card_upgrade"
+      ],
+      "name": "Cards Grid",
+      "settings": {
+        "background_color": "#F0E7D8",
+        "card_background_color": "#53BCAE",
+        "card_text_color": "#ffffff",
+        "padding_top": 36,
+        "padding_bottom": 100
+      }
+    },
+    "rich_text_perks": {
+      "type": "rich-text",
+      "blocks": {
+        "title_perks": {
+          "type": "title",
+          "settings": {
+            "title": "WHAT ARE<br>THESE <span class=\"text-bg green\">PERKS</span> THEN?",
+            "title_size": "smaller"
+          }
+        },
+        "textbox_perks_1": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>Get ready for a steady flow of good times, top-notch perks and award-winning brews!</p>"
+          }
+        },
+        "textbox_perks_2": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>Oh, and you can forget the spam, our emails will be as legendary as our brews \u2013 cheeky, memorable and totally worth your time!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_perks",
+        "textbox_perks_1",
+        "textbox_perks_2"
+      ],
+      "name": "Rich Text",
+      "settings": {
+        "custom_class": "",
+        "content_max_width": 900,
+        "background_color": "#ffffff",
+        "accent_color": "",
+        "padding_top": 100,
+        "padding_bottom": 40
+      }
+    },
+    "icon_perks": {
+      "type": "icon-perks",
+      "blocks": {
+        "perk_shipping": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-shipping.svg",
+            "label": "Free shipping within WA"
+          }
+        },
+        "perk_birthday": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-birthday.svg",
+            "label": "Birthday moolah to spend with us"
+          }
+        },
+        "perk_early": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-early.svg",
+            "label": "Early access to limited releases"
+          }
+        },
+        "perk_points": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-points.svg",
+            "label": "Earn 2 points for every $1 spent"
+          }
+        },
+        "perk_free": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-free.svg",
+            "label": "Free pints, free merch & more free things!"
+          }
+        },
+        "perk_member": {
+          "type": "perk",
+          "settings": {
+            "icon_asset": "rewards-perk-member.svg",
+            "label": "Member only deals"
+          }
+        }
+      },
+      "block_order": [
+        "perk_shipping",
+        "perk_birthday",
+        "perk_early",
+        "perk_points",
+        "perk_free",
+        "perk_member"
+      ],
+      "name": "Icon Perks",
+      "settings": {
+        "background_color": "#ffffff",
+        "padding_top": 24,
+        "padding_bottom": 100
+      }
+    },
+    "earn_points": {
+      "type": "earn-points",
+      "blocks": {
+        "card_spend": {
+          "type": "card",
+          "settings": {
+            "icon_asset": "rewards-earn-spend.svg",
+            "text": "Earn 2 points for every $1 you spend",
+            "button_label": "Shop now",
+            "button_link": "/collections/all",
+            "button_style": "button--white"
+          }
+        },
+        "card_member": {
+          "type": "card",
+          "settings": {
+            "icon_asset": "rewards-earn-member.svg",
+            "text": "Become a member",
+            "button_label": "Become a member",
+            "button_link": "/pages/rewards?leat-open=signup",
+            "button_style": "button--white"
+          }
+        },
+        "card_newsletter": {
+          "type": "card",
+          "settings": {
+            "icon_asset": "rewards-earn-newsletter.svg",
+            "text": "Subscribe to our newsletter",
+            "button_label": "Subscribe",
+            "button_link": "/pages/contact?tab=newsletter#tab-newsletter",
+            "button_style": "button--white"
+          }
+        },
+        "card_like": {
+          "type": "card",
+          "settings": {
+            "icon_asset": "rewards-earn-like.svg",
+            "text": "Like @longpointbrewingco",
+            "button_label": "Like",
+            "button_link": "https://www.facebook.com/longpointbrewingco",
+            "button_style": "button--white"
+          }
+        },
+        "card_follow": {
+          "type": "card",
+          "settings": {
+            "icon_asset": "rewards-earn-follow.svg",
+            "text": "Follow @longpointbrewingco",
+            "button_label": "Follow",
+            "button_link": "https://www.instagram.com/longpointbrewingco",
+            "button_style": "button--white"
+          }
+        }
+      },
+      "block_order": [
+        "card_spend",
+        "card_member",
+        "card_newsletter",
+        "card_like",
+        "card_follow"
+      ],
+      "name": "Earn Points",
+      "settings": {
+        "title": "EARN  <span class=\"text-bg green\">POINTS</span>",
+        "background_color": "#FBAE47",
+        "text_color": "#373737",
+        "card_background_color": "#F0E7D8",
+        "image_left_asset": "rewards-leaf-left.svg",
+        "image_right_asset": "rewards-leaf-right.svg",
+        "padding_top": 100,
+        "padding_bottom": 140
+      }
+    },
+    "marquee_rewards": {
+      "type": "marqee-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "icon_asset": "rewards-marquee-beer.svg",
+            "text": "Made for the moment"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "icon_asset": "rewards-marquee-bird.svg",
+            "text": "Made for the moment"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "icon_asset": "rewards-marquee-glass.svg",
+            "text": "Made for the moment"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "icon_asset": "rewards-marquee-icon.svg",
+            "text": "Made for the moment"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
+      ],
+      "name": "Marquee Slider",
+      "settings": {}
+    },
+    "rich_text_tiers_intro": {
+      "type": "rich-text",
+      "blocks": {
+        "textbox_tiers": {
+          "type": "textbox",
+          "settings": {
+            "textbox": "<p>The more points you earn, the more you progress through our Tiers, and the more we start to reward you!</p>"
+          }
+        },
+        "subtitle_tiers": {
+          "type": "subtitle",
+          "settings": {
+            "subtitle": "Check out our tiers and points tables below !"
+          }
+        },
+        "button_join": {
+          "type": "button",
+          "settings": {
+            "button_label": "Join now",
+            "button_link": "/pages/rewards?leat-open=signup",
+            "button_style": "button--orange"
+          }
+        }
+      },
+      "block_order": [
+        "textbox_tiers",
+        "subtitle_tiers",
+        "button_join"
+      ],
+      "name": "Rich Text",
+      "settings": {
+        "custom_class": "",
+        "content_max_width": 900,
+        "background_color": "#ffffff",
+        "accent_color": "",
+        "padding_top": 80,
+        "padding_bottom": 40
+      }
+    },
+    "rewards_tiers_table": {
+      "type": "rewards-tiers-table",
+      "blocks": {
+        "tier_bronze": {
+          "type": "tier",
+          "settings": {
+            "title": "Bronze member",
+            "header_background": "#C6968B",
+            "header_text_color": "#FFFFFF",
+            "column_tint": "#C6968B"
+          }
+        },
+        "tier_silver": {
+          "type": "tier",
+          "settings": {
+            "title": "Silver member",
+            "header_background": "#F0E7D8",
+            "header_text_color": "#000000",
+            "column_tint": "#F0E7D8"
+          }
+        },
+        "tier_gold": {
+          "type": "tier",
+          "settings": {
+            "title": "Gold member",
+            "header_background": "#FBAE47",
+            "header_text_color": "#000000",
+            "column_tint": "#FBAE47"
+          }
+        },
+        "tier_platinum": {
+          "type": "tier",
+          "settings": {
+            "title": "Platinum member",
+            "header_background": "#252831",
+            "header_text_color": "#FFFFFF",
+            "column_tint": "#252831"
+          }
+        },
+        "row_points": {
+          "type": "row",
+          "settings": {
+            "label": "Points per $ spent",
+            "values": "2\n2\n2\n3"
+          }
+        },
+        "row_welcome": {
+          "type": "row",
+          "settings": {
+            "label": "Welcome to tier award",
+            "values": "$5\n$10\n$25\n$50"
+          }
+        },
+        "row_birthday": {
+          "type": "row",
+          "settings": {
+            "label": "Birthday reward",
+            "values": "$5\n$10\n$25\n$50"
+          }
+        },
+        "row_shipping": {
+          "type": "row",
+          "settings": {
+            "label": "Free shipping",
+            "values": "check\ncheck\ncheck\ncheck"
+          }
+        },
+        "row_sales": {
+          "type": "row",
+          "settings": {
+            "label": "First Mate+ member only sales",
+            "values": "cross\ncheck\ncheck\ncheck"
+          }
+        },
+        "row_early": {
+          "type": "row",
+          "settings": {
+            "label": "Early access to limiteds",
+            "values": "cross\ncross\ncheck\ncheck"
+          }
+        },
+        "row_events": {
+          "type": "row",
+          "settings": {
+            "label": "Exclusive events",
+            "values": "cross\ncross\ncross\ncheck"
+          }
+        }
+      },
+      "block_order": [
+        "tier_bronze",
+        "tier_silver",
+        "tier_gold",
+        "tier_platinum",
+        "row_points",
+        "row_welcome",
+        "row_birthday",
+        "row_shipping",
+        "row_sales",
+        "row_early",
+        "row_events"
+      ],
+      "name": "Rewards Tiers Table",
+      "settings": {
+        "corner_label": "Tier bonuses",
+        "padding_top": 24,
+        "padding_bottom": 40
+      }
+    },
+    "rewards_levels_table": {
+      "type": "rewards-levels-table",
+      "blocks": {
+        "level_bronze_1": {
+          "type": "level",
+          "settings": {
+            "tier": "Bronze",
+            "show_level_label": false,
+            "reward": "$5 OFF",
+            "reward_note": "(Online only)",
+            "points": "400",
+            "background": "#C6968B",
+            "text_color": "#373737"
+          }
+        },
+        "level_bronze_2": {
+          "type": "level",
+          "settings": {
+            "tier": "Bronze",
+            "show_level_label": false,
+            "reward": "FREE SERVE OF FRIES",
+            "reward_note": "(In-store only)",
+            "points": "500",
+            "background": "#C6968B",
+            "text_color": "#373737"
+          }
+        },
+        "level_bronze_3": {
+          "type": "level",
+          "settings": {
+            "tier": "Bronze",
+            "show_level_label": true,
+            "reward": "FREE PINT OF CORE RANGE BEER",
+            "reward_note": "(In-store only)",
+            "points": "600",
+            "background": "#C6968B",
+            "text_color": "#373737"
+          }
+        },
+        "level_bronze_4": {
+          "type": "level",
+          "settings": {
+            "tier": "Bronze",
+            "show_level_label": false,
+            "reward": "$25 DISCOUNT WHEN YOU SPEND $100 OR MORE",
+            "reward_note": "(In-store or online)",
+            "points": "2000",
+            "background": "#C6968B",
+            "text_color": "#373737"
+          }
+        },
+        "level_bronze_5": {
+          "type": "level",
+          "settings": {
+            "tier": "Bronze",
+            "show_level_label": false,
+            "reward": "FREE CHEEKY T-SHIRT",
+            "reward_note": "(Online only)",
+            "points": "3000",
+            "background": "#C6968B",
+            "text_color": "#373737"
+          }
+        },
+        "level_silver": {
+          "type": "level",
+          "settings": {
+            "tier": "Silver",
+            "show_level_label": true,
+            "reward": "$75 DISCOUNT WHEN YOU SPEND $150 OR MORE",
+            "reward_note": "(In-store or online)",
+            "points": "4000",
+            "background": "#F0E7D8",
+            "text_color": "#373737"
+          }
+        },
+        "level_gold": {
+          "type": "level",
+          "settings": {
+            "tier": "Gold",
+            "show_level_label": true,
+            "reward": "PARTY STARTER - 1 CUBE OF XPA + 1 CUBE OF HAZY PALE",
+            "reward_note": "(Online only)",
+            "points": "5000",
+            "background": "#FBAE47",
+            "text_color": "#373737"
+          }
+        },
+        "level_platinum": {
+          "type": "level",
+          "settings": {
+            "tier": "Platinum",
+            "show_level_label": true,
+            "reward": "$150 DISCOUNT WITH NO MINIMUM SPEND",
+            "reward_note": "(In-store or online)",
+            "points": "8000",
+            "background": "#252831",
+            "text_color": "#FFFFFF"
+          }
+        }
+      },
+      "block_order": [
+        "level_bronze_1",
+        "level_bronze_2",
+        "level_bronze_3",
+        "level_bronze_4",
+        "level_bronze_5",
+        "level_silver",
+        "level_gold",
+        "level_platinum"
+      ],
+      "name": "Rewards Levels Table",
+      "settings": {
+        "col_level": "Reward level",
+        "col_reward": "Customer rewards",
+        "col_points": "No. of points",
+        "button_label": "Sign up now",
+        "button_link": "/pages/rewards?leat-open=signup",
+        "button_style": "button--orange",
+        "padding_top": 24,
+        "padding_bottom": 80
+      }
+    },
+    "newsletter_card": {
+      "type": "newsletter-card",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "wow ! you\u2019re a scrolling machine !"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>If you've got all the way to this end point and you feel you still got a big desire to know more about Long Point Brewing, leave us your email below and we'll make sure to keep you updated with all the latest news, new releases, events and more...</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {
+            "placeholder": "email@example.com",
+            "button_label": "Almost done"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "name": "Newsletter Card",
+      "settings": {
+        "section_background": "#FFFFFF",
+        "shell_background": "#B6DFE9",
+        "card_background": "#53BCAE",
+        "text_color": "#FFFFFF",
+        "decor_asset_1": "rewards-cta-leaf-1.svg",
+        "decor_asset_2": "rewards-cta-leaf-2.svg",
+        "decor_asset_3": "rewards-cta-leaf-3.svg",
+        "decor_asset_4": "rewards-cta-leaf-4.svg",
+        "decor_asset_5": "rewards-cta-leaf-5.svg",
+        "decor_asset_6": "rewards-cta-leaf-6.svg",
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "image_banner_rewards",
+    "main",
+    "rich_text_signup",
+    "rich_text_how",
+    "cards_grid_how",
+    "rich_text_perks",
+    "icon_perks",
+    "earn_points",
+    "marquee_rewards",
+    "rich_text_tiers_intro",
+    "rewards_tiers_table",
+    "rewards_levels_table",
+    "newsletter_card"
+  ]
+}

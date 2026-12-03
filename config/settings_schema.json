@@ -1056,6 +1056,31 @@
     ]
   },
   {
+    "name": "Leat loyalty",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "leat_enabled",
+        "label": "Enable Leat CTA helpers",
+        "default": true,
+        "info": "Loads helpers so Sign up CTAs send logged-out visitors to Shopify customer accounts, and open the Leat rewards modal when logged in. Keep the Leat app embed enabled."
+      },
+      {
+        "type": "checkbox",
+        "id": "leat_intercept_register",
+        "label": "Route /account/register through Leat signup helper",
+        "default": true,
+        "info": "When enabled, links to /account/register call LPBCLeat.open('signup') (account login/register redirect when logged out)."
+      },
+      {
+        "type": "html",
+        "id": "leat_widget_script",
+        "label": "Optional Leat widget script",
+        "info": "Only needed if the Shopify app embed is not used. Paste the widget code fragment from Leat → Apps → Widget → Installation."
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.popups.name",
     "settings": [
       {

@@ -1,0 +1,283 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #NewsletterCard-{{ section.id }} {
+    background-color: {{ section.settings.section_background }};
+  }
+
+  #NewsletterCard-{{ section.id }} .newsletter-card__shell {
+    background-color: {{ section.settings.shell_background }};
+  }
+
+  #NewsletterCard-{{ section.id }} .newsletter-card__inner {
+    background-color: {{ section.settings.card_background }};
+    color: {{ section.settings.text_color }};
+  }
+{%- endstyle -%}
+
+<section class="newsletter-card-section section-{{ section.id }}-padding" id="NewsletterCard-{{ section.id }}">
+  <div class="page-width">
+    <div class="newsletter-card__shell">
+      {%- for i in (1..6) -%}
+        {%- assign asset_key = 'decor_asset_' | append: i -%}
+        {%- assign image_key = 'decor_image_' | append: i -%}
+        {%- assign asset_name = section.settings[asset_key] -%}
+        {%- assign image = section.settings[image_key] -%}
+        {%- if image != blank or asset_name != blank -%}
+          <div class="newsletter-card__decor newsletter-card__decor--{{ i }}">
+            {%- if image != blank -%}
+              {{ image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <img src="{{ asset_name | asset_url }}" alt="" loading="lazy" width="180" height="150">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <div class="newsletter-card__inner">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="newsletter-card__heading" {{ block.shopify_attributes }}>
+                  {{ block.settings.heading }}
+                </h2>
+              {%- endif -%}
+            {%- when 'paragraph' -%}
+              {%- if block.settings.text != blank -%}
+                <div class="newsletter-card__text rte" {{ block.shopify_attributes }}>
+                  {{ block.settings.text }}
+                </div>
+              {%- endif -%}
+            {%- when 'email_form' -%}
+              <div class="newsletter-card__form" {{ block.shopify_attributes }}>
+                {% form 'customer', class: 'newsletter-card__customer-form' %}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <label class="visually-hidden" for="NewsletterCard-{{ section.id }}-email">Email</label>
+                  <input
+                    id="NewsletterCard-{{ section.id }}-email"
+                    type="email"
+                    name="contact[email]"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      aria-invalid="true"
+                      aria-describedby="NewsletterCard-{{ section.id }}-error"
+                    {% elsif form.posted_successfully? %}
+                      aria-describedby="NewsletterCard-{{ section.id }}-success"
+                    {% endif %}
+                    placeholder="{{ block.settings.placeholder | escape }}"
+                    required
+                  >
+                  <button type="submit" name="commit">
+                    {{ block.settings.button_label | escape }}
+                  </button>
+                  {%- if form.errors -%}
+                    <small id="NewsletterCard-{{ section.id }}-error" class="newsletter-card__message">
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </small>
+                  {%- endif -%}
+                  {%- if form.posted_successfully? -%}
+                    <small id="NewsletterCard-{{ section.id }}-success" class="newsletter-card__message">
+                      Thanks for subscribing.
+                    </small>
+                  {%- endif -%}
+                {% endform %}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Card",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "shell_background",
+      "label": "Outer shell",
+      "default": "#B6DFE9"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#53BCAE"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_1",
+      "label": "Decoration 1"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_1",
+      "label": "Decoration 1 asset",
+      "default": "rewards-cta-leaf-1.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_2",
+      "label": "Decoration 2"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_2",
+      "label": "Decoration 2 asset",
+      "default": "rewards-cta-leaf-2.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_3",
+      "label": "Decoration 3"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_3",
+      "label": "Decoration 3 asset",
+      "default": "rewards-cta-leaf-3.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_4",
+      "label": "Decoration 4"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_4",
+      "label": "Decoration 4 asset",
+      "default": "rewards-cta-leaf-4.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_5",
+      "label": "Decoration 5"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_5",
+      "label": "Decoration 5 asset",
+      "default": "rewards-cta-leaf-5.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "decor_image_6",
+      "label": "Decoration 6"
+    },
+    {
+      "type": "text",
+      "id": "decor_asset_6",
+      "label": "Decoration 6 asset",
+      "default": "rewards-cta-leaf-6.svg"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Heading",
+          "default": "wow ! you’re a scrolling machine !"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>If you've got all the way to this end point and you feel you still got a big desire to know more about Long Point Brewing, leave us your email below and we'll make sure to keep you updated with all the latest news, new releases, events and more...</p>"
+        }
+      ]
+    },
+    {
+      "type": "email_form",
+      "name": "Email form",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Email placeholder",
+          "default": "email@example.com"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Almost done"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Card",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "paragraph" },
+        { "type": "email_form" }
+      ]
+    }
+  ]
+}
+{% endschema %}

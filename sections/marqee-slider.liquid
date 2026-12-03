@@ -19,6 +19,16 @@
                     | default: 'Icon'
                   }}
                 </div>
+              {%- elsif block.settings.icon_asset != blank -%}
+                <div class="marquee-icon">
+                  <img
+                    src="{{ block.settings.icon_asset | asset_url }}"
+                    alt=""
+                    loading="lazy"
+                    width="48"
+                    height="44"
+                  >
+                </div>
               {%- endif -%}
               {%- if block.settings.text != blank -%}
                 <div class="marquee-text">
@@ -74,6 +84,11 @@
           "type": "image_picker",
           "id": "icon",
           "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Fallback asset filename"
         },
         {
           "type": "text",

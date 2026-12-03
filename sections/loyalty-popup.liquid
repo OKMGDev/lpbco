@@ -1,0 +1,264 @@
+{%- liquid
+  assign show_for_customers = section.settings.show_for_logged_in
+  if customer and show_for_customers == false
+    assign hide_popup = true
+  else
+    assign hide_popup = false
+  endif
+-%}
+
+{%- unless hide_popup -%}
+  <div
+    id="LoyaltyPopup-{{ section.id }}"
+    class="loyalty-popup"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="LoyaltyPopupHeading-{{ section.id }}"
+    data-delay="{{ section.settings.delay_seconds | times: 1000 }}"
+    data-storage-key="lpbc_loyalty_popup_dismissed"
+    data-age-cookie="age_verification_accepted"
+  >
+    <div class="loyalty-popup__overlay" data-loyalty-popup-dismiss></div>
+    <div class="loyalty-popup__dialog" tabindex="-1">
+      <button
+        type="button"
+        class="loyalty-popup__close"
+        aria-label="Close"
+        data-loyalty-popup-dismiss
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      {%- if section.settings.image != blank -%}
+        <div class="loyalty-popup__media">
+          {{
+            section.settings.image
+            | image_url: width: 900
+            | image_tag: loading: 'lazy', class: 'loyalty-popup__image', alt: section.settings.heading
+          }}
+        </div>
+      {%- elsif section.settings.image_asset != blank -%}
+        <div class="loyalty-popup__media">
+          <img
+            src="{{ section.settings.image_asset | asset_url }}"
+            alt="{{ section.settings.heading | escape }}"
+            class="loyalty-popup__image"
+            loading="lazy"
+            width="600"
+            height="400"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="loyalty-popup__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="loyalty-popup__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 id="LoyaltyPopupHeading-{{ section.id }}" class="loyalty-popup__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="loyalty-popup__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        <div class="loyalty-popup__actions">
+          {%- if section.settings.primary_label != blank -%}
+            <a
+              class="button button--orange loyalty-popup__primary"
+              href="{{ section.settings.primary_link | default: '/pages/rewards?leat-open=signup' }}"
+            >
+              {{ section.settings.primary_label }}
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.secondary_label != blank -%}
+            <a
+              class="loyalty-popup__secondary"
+              href="{{ section.settings.secondary_link | default: '/pages/rewards' }}"
+            >
+              {{ section.settings.secondary_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const root = document.getElementById('LoyaltyPopup-{{ section.id }}');
+      if (!root) return;
+
+      const storageKey = root.dataset.storageKey;
+      const ageCookie = root.dataset.ageCookie;
+      const delay = Number(root.dataset.delay || 0);
+      const dialog = root.querySelector('.loyalty-popup__dialog');
+      let previouslyFocused = null;
+      let openTimer = null;
+
+      function getCookie(name) {
+        const nameEQ = name + '=';
+        const ca = document.cookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+          if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+      }
+
+      function isDismissed() {
+        try {
+          return window.localStorage.getItem(storageKey) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function dismiss() {
+        root.hidden = true;
+        document.documentElement.classList.remove('loyalty-popup-open');
+        try {
+          window.localStorage.setItem(storageKey, '1');
+        } catch (e) {
+          // ignore
+        }
+        if (previouslyFocused && previouslyFocused.focus) {
+          previouslyFocused.focus();
+        }
+      }
+
+      function openPopup() {
+        if (isDismissed()) return;
+        if (ageCookie && !getCookie(ageCookie)) return;
+
+        previouslyFocused = document.activeElement;
+        root.hidden = false;
+        document.documentElement.classList.add('loyalty-popup-open');
+        if (dialog) dialog.focus();
+      }
+
+      function maybeSchedule() {
+        if (isDismissed()) return;
+        if (ageCookie && !getCookie(ageCookie)) {
+          const ageWatcher = window.setInterval(function () {
+            if (getCookie(ageCookie)) {
+              window.clearInterval(ageWatcher);
+              openTimer = window.setTimeout(openPopup, delay);
+            }
+          }, 500);
+          return;
+        }
+        openTimer = window.setTimeout(openPopup, delay);
+      }
+
+      root.querySelectorAll('[data-loyalty-popup-dismiss]').forEach(function (el) {
+        el.addEventListener('click', dismiss);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !root.hidden) {
+          dismiss();
+        }
+      });
+
+      maybeSchedule();
+
+      window.addEventListener('beforeunload', function () {
+        if (openTimer) window.clearTimeout(openTimer);
+      });
+    });
+  </script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Loyalty popup",
+  "tag": "section",
+  "class": "section-loyalty-popup",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Long Point Rewards"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Earn points. Unlock free pints."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Sign up free and earn 2 points for every $1 you spend online and at Long Point Brewing Co.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Image asset filename",
+      "info": "Optional fallback asset in /assets, e.g. rewards-hero-brewery.png",
+      "default": "rewards-hero-brewery.png"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Sign up"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link",
+      "info": "Use /pages/rewards?leat-open=signup to send visitors to account signup/login (Leat widget opens when logged in)"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "See rewards"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "label": "Delay before showing",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_for_logged_in",
+      "label": "Show to logged-in customers",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Loyalty popup"
+    }
+  ]
+}
+{% endschema %}

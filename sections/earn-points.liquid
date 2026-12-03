@@ -1,0 +1,233 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #EarnPoints-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+
+  #EarnPoints-{{ section.id }} .earn-points__card {
+    background-color: {{ section.settings.card_background_color }};
+  }
+{%- endstyle -%}
+
+<div class="earn-points-section section-{{ section.id }}-padding" id="EarnPoints-{{ section.id }}">
+  {%- if section.settings.image_left != blank -%}
+    <div class="earn-points__decor earn-points__decor--left">
+      {{
+        section.settings.image_left
+        | image_url: width: 600
+        | image_tag: loading: 'lazy', alt: ''
+      }}
+    </div>
+  {%- elsif section.settings.image_left_asset != blank -%}
+    <div class="earn-points__decor earn-points__decor--left">
+      <img src="{{ section.settings.image_left_asset | asset_url }}" alt="" loading="lazy" width="420" height="320">
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.image_right != blank -%}
+    <div class="earn-points__decor earn-points__decor--right">
+      {{
+        section.settings.image_right
+        | image_url: width: 600
+        | image_tag: loading: 'lazy', alt: ''
+      }}
+    </div>
+  {%- elsif section.settings.image_right_asset != blank -%}
+    <div class="earn-points__decor earn-points__decor--right">
+      <img src="{{ section.settings.image_right_asset | asset_url }}" alt="" loading="lazy" width="420" height="320">
+    </div>
+  {%- endif -%}
+
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="earn-points__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <div class="earn-points__grid">
+      {%- for block in section.blocks -%}
+        <article class="earn-points__card" {{ block.shopify_attributes }}>
+          <div class="earn-points__card-icon">
+            {%- if block.settings.icon != blank -%}
+              {{
+                block.settings.icon
+                | image_url: width: 120
+                | image_tag: loading: 'lazy', alt: block.settings.text | escape
+              }}
+            {%- elsif block.settings.icon_asset != blank -%}
+              <img
+                src="{{ block.settings.icon_asset | asset_url }}"
+                alt="{{ block.settings.text | escape }}"
+                loading="lazy"
+                width="61"
+                height="52"
+              >
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.text != blank -%}
+            <p class="earn-points__card-text">{{ block.settings.text }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.button_label != blank -%}
+            <a
+              {% if block.settings.button_link == blank %}
+                role="link" aria-disabled="true"
+              {% else %}
+                href="{{ block.settings.button_link }}"
+              {% endif %}
+              class="button {{ block.settings.button_style }}"
+            >
+              {{- block.settings.button_label | escape -}}
+            </a>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Earn Points",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "html",
+      "id": "title",
+      "label": "Heading",
+      "default": "EARN POINTS"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FBAE47"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#373737"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#F0E7D8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Left decoration"
+    },
+    {
+      "type": "text",
+      "id": "image_left_asset",
+      "label": "Left decoration asset",
+      "default": "rewards-leaf-left.svg"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right decoration"
+    },
+    {
+      "type": "text",
+      "id": "image_right_asset",
+      "label": "Right decoration asset",
+      "default": "rewards-leaf-right.svg"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Fallback asset filename"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Earn 2 points for every $1 you spend"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            { "value": "button--white", "label": "White" },
+            { "value": "button--orange", "label": "Orange" },
+            { "value": "button--night-sky", "label": "Night sky" }
+          ],
+          "default": "button--white"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Earn Points",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

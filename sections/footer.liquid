@@ -70,7 +70,11 @@
           <div class="footer__quick-links">
             <h2 class="fs_24">{{ section.settings.quick_links_heading | default: 'Quick Links' }}</h2>
             <ul class="footer__menu list-unstyled">
+              {%- assign has_rewards_link = false -%}
               {%- for link in section.settings.quick_links_menu.links -%}
+                {%- if link.url contains '/pages/rewards' -%}
+                  {%- assign has_rewards_link = true -%}
+                {%- endif -%}
                 <li>
                   <a
                     href="{{ link.url }}"
@@ -80,6 +84,16 @@
                   </a>
                 </li>
               {%- endfor -%}
+              {%- unless has_rewards_link -%}
+                <li>
+                  <a
+                    href="/pages/rewards"
+                    class="link link--text list-menu__item list-menu__item--link{% if request.path contains '/pages/rewards' %} list-menu__item--active{% endif %}"
+                  >
+                    Rewards
+                  </a>
+                </li>
+              {%- endunless -%}
             </ul>
           </div>
         {%- endif -%}

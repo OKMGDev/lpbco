@@ -14,6 +14,9 @@
   #shopify-section-{{ section.id }} {
     position: relative;
     overflow: hidden;
+    {%- if section.settings.background_color != blank -%}
+      background-color: {{ section.settings.background_color }};
+    {%- endif -%}
     {%- if section.settings.accent_color != blank -%}
       --accent-color: {{ section.settings.accent_color }};
     {%- endif -%}
@@ -161,6 +164,11 @@
     {
       "type": "header",
       "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
     },
     {
       "type": "color",

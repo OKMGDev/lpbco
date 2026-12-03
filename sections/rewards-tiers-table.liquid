@@ -1,0 +1,170 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- assign tier_index = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'tier' -%}
+      {%- assign tier_index = tier_index | plus: 1 -%}
+      #RewardsTiers-{{ section.id }} .rewards-tiers__tier-head:nth-child({{ tier_index | plus: 1 }}),
+      #RewardsTiers-{{ section.id }} .rewards-tiers__cell:nth-child({{ tier_index | plus: 1 }}) {
+        --tier-tint: {{ block.settings.column_tint }};
+      }
+      #RewardsTiers-{{ section.id }} .rewards-tiers__tier-head:nth-child({{ tier_index | plus: 1 }}) {
+        background-color: {{ block.settings.header_background }};
+        color: {{ block.settings.header_text_color }};
+      }
+    {%- endif -%}
+  {%- endfor -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign check_icon = 'rewards-icon-check.svg' | asset_url
+  assign cross_icon = 'rewards-icon-cross.svg' | asset_url
+-%}
+
+<div class="rewards-tiers-section section-{{ section.id }}-padding" id="RewardsTiers-{{ section.id }}">
+  <div class="page-width">
+    <div class="rewards-tiers__table-wrap">
+      <table class="rewards-tiers__table">
+        <thead>
+          <tr>
+            <th scope="col" class="rewards-tiers__corner">
+              <span>{{ section.settings.corner_label }}</span>
+            </th>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tier' -%}
+                <th scope="col" class="rewards-tiers__tier-head" {{ block.shopify_attributes }}>
+                  {{ block.settings.title }}
+                </th>
+              {%- endif -%}
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'row' -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row" class="rewards-tiers__row-label">{{ block.settings.label }}</th>
+                {%- assign values = block.settings.values | newline_to_br | split: '<br />' -%}
+                {%- for value in values -%}
+                  {%- assign cell = value | strip -%}
+                  <td class="rewards-tiers__cell">
+                    {%- if cell == 'check' -%}
+                      <img src="{{ check_icon }}" alt="Included" class="rewards-tiers__status" width="29" height="26" loading="lazy">
+                    {%- elsif cell == 'cross' -%}
+                      <img src="{{ cross_icon }}" alt="Not included" class="rewards-tiers__status" width="25" height="26" loading="lazy">
+                    {%- else -%}
+                      <span>{{ cell }}</span>
+                    {%- endif -%}
+                  </td>
+                {%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards Tiers Table",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "corner_label",
+      "label": "Corner label",
+      "default": "Tier bonuses"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tier name",
+          "default": "Bronze member"
+        },
+        {
+          "type": "color",
+          "id": "header_background",
+          "label": "Header background",
+          "default": "#C6968B"
+        },
+        {
+          "type": "color",
+          "id": "header_text_color",
+          "label": "Header text",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "column_tint",
+          "label": "Column tint",
+          "default": "#C6968B"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Benefit row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Benefit label",
+          "default": "Points per $ spent"
+        },
+        {
+          "type": "textarea",
+          "id": "values",
+          "label": "Values (one per line)",
+          "info": "Use check or cross for icons. Order matches tier columns.",
+          "default": "2\n2\n2\n3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rewards Tiers Table"
+    }
+  ]
+}
+{% endschema %}
