@@ -1,0 +1,22 @@
+{%- comment -%}
+  Dynamic earn-rate copy driven by Leat amount-points for $1.
+  Shows a neutral fallback until Leat fills data-leat-points-for-amount.
+
+  Params:
+    fallback  - visible until Leat responds (required for safe default)
+    before    - text before the points number
+    after     - text after the points number
+{%- endcomment -%}
+{%- liquid
+  assign fallback_text = fallback | default: 'Earn points on every $1 you spend'
+  assign before_text = before | default: 'Earn '
+  assign after_text = after | default: ' points per $1'
+-%}
+<span class="lpbc-earn-rate" data-lpbc-earn-rate>
+  <span class="lpbc-earn-rate__fallback">{{ fallback_text }}</span>
+  <span class="lpbc-earn-rate__live" hidden aria-hidden="true">
+    {{- before_text -}}
+    <span data-leat-points-for-amount="1"></span>
+    {{- after_text -}}
+  </span>
+</span>

@@ -627,7 +627,7 @@
       "settings": {
         "eyebrow": "Long Point Rewards",
         "heading": "Earn points. Unlock free pints.",
-        "text": "<p>Sign up free and earn 2 points for every $1 you spend online and at Long Point Brewing Co.</p>",
+        "text": "<p>[[earn_rate:popup]]</p>",
         "image_asset": "rewards-hero-brewery.png",
         "primary_label": "Sign up",
         "primary_link": "/pages/rewards?leat-open=signup",

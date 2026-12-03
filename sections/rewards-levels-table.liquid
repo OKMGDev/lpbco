@@ -42,9 +42,20 @@
       if section.settings.col_level != blank
         assign show_level_column = true
       endif
+      assign fallback_reward_note = '(Online only)'
+      for block in section.blocks
+        if fallback_reward_note == '(Online only)' and block.settings.reward_note != blank
+          assign fallback_reward_note = block.settings.reward_note
+        endif
+      endfor
     -%}
     <div class="rewards-levels__table-wrap">
-      <table class="rewards-levels__table{% unless show_level_column %} rewards-levels__table--no-level{% endunless %}">
+      <table
+        class="rewards-levels__table{% unless show_level_column %} rewards-levels__table--no-level{% endunless %}"
+        data-lpbc-rewards-table
+        data-show-level="{% if show_level_column %}true{% else %}false{% endif %}"
+        data-reward-note="{{ fallback_reward_note | escape }}"
+      >
         <thead>
           <tr>
             {%- if show_level_column -%}
@@ -54,7 +65,7 @@
             <th scope="col">{{ section.settings.col_points }}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-lpbc-rewards-tbody>
           {%- for block in section.blocks -%}
             <tr
               class="rewards-levels__row rewards-levels__row--{{ block.settings.tier | handle }}"

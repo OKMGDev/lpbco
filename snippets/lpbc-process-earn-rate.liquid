@@ -1,0 +1,61 @@
+{%- comment -%}
+  Replaces [[earn_rate:*]] tokens in HTML/richtext with live Leat earn-rate markup.
+  Pass content: {% render 'lpbc-process-earn-rate', content: block.settings.textbox %}
+{%- endcomment -%}
+{%- if content == blank -%}
+{%- elsif content contains '[[earn_rate:' -%}
+  {%- capture earn_rate_per_unlock -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'Earn points on every $1 you spend and unlock money off your online orders.',
+      before: 'Earn ',
+      after: ' points per $1 and unlock money off your online orders.'
+    -%}
+  {%- endcapture -%}
+  {%- capture earn_rate_every_with_us -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'earning points on every $1 you spend with us',
+      before: 'earning ',
+      after: ' points for every $1 you spend with us'
+    -%}
+  {%- endcapture -%}
+  {%- capture earn_rate_every_online -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'Earn points on every $1 you spend with us both online and at Long Point Brewing Co.',
+      before: 'Earn ',
+      after: ' points for every $1 you spend with us both online and at Long Point Brewing Co.'
+    -%}
+  {%- endcapture -%}
+  {%- capture earn_rate_every_spend -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'Earn points on every $1 you spend',
+      before: 'Earn ',
+      after: ' points for every $1 you spend'
+    -%}
+  {%- endcapture -%}
+  {%- capture earn_rate_every_spent -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'Earn points on every $1 spent',
+      before: 'Earn ',
+      after: ' points for every $1 spent'
+    -%}
+  {%- endcapture -%}
+  {%- capture earn_rate_popup -%}
+    {%- render 'lpbc-earn-rate',
+      fallback: 'Sign up free and earn points on every $1 you spend online and at Long Point Brewing Co.',
+      before: 'Sign up free and earn ',
+      after: ' points for every $1 you spend online and at Long Point Brewing Co.'
+    -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign processed = content
+    assign processed = processed | replace: '[[earn_rate:per_unlock]]', earn_rate_per_unlock
+    assign processed = processed | replace: '[[earn_rate:every_with_us]]', earn_rate_every_with_us
+    assign processed = processed | replace: '[[earn_rate:every_online]]', earn_rate_every_online
+    assign processed = processed | replace: '[[earn_rate:every_spend]]', earn_rate_every_spend
+    assign processed = processed | replace: '[[earn_rate:every_spent]]', earn_rate_every_spent
+    assign processed = processed | replace: '[[earn_rate:popup]]', earn_rate_popup
+  -%}
+  {{ processed }}
+{%- else -%}
+  {{ content }}
+{%- endif -%}

@@ -185,7 +185,7 @@
       {% render 'header-search', input_id: 'Search-In-Modal' %} 
 
         {%- if shop.customer_accounts_enabled -%}
-          {%- if customer and settings.leat_enabled -%}
+          {%- if customer and settings.leat_enabled and settings.show_rewards_nav -%}
             <a
               href="/pages/rewards?leat-open=rewards"
               class="header__icon header__icon--rewards link focus-inset small-hide"

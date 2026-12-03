@@ -76,7 +76,15 @@
             {%- endif -%}
           </div>
 
-          {%- if block.settings.text != blank -%}
+          {%- if block.settings.dynamic_earn_rate -%}
+            <p class="earn-points__card-text">
+              {% render 'lpbc-earn-rate',
+                fallback: 'Earn points on every $1 you spend',
+                before: 'Earn ',
+                after: ' points for every $1 you spend'
+              %}
+            </p>
+          {%- elsif block.settings.text != blank -%}
             <p class="earn-points__card-text">{{ block.settings.text }}</p>
           {%- endif -%}
 
@@ -195,10 +203,17 @@
           "label": "Fallback asset filename"
         },
         {
+          "type": "checkbox",
+          "id": "dynamic_earn_rate",
+          "label": "Use live Leat earn rate",
+          "default": false,
+          "info": "Replaces Text with Leat’s points-per-$1 value (neutral fallback until Leat responds)."
+        },
+        {
           "type": "text",
           "id": "text",
           "label": "Text",
-          "default": "Earn 2 points for every $1 you spend"
+          "default": "Earn points on every $1 you spend"
         },
         {
           "type": "text",

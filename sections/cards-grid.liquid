@@ -75,7 +75,7 @@
             {%- endif -%}
 
             {%- if block.settings.textbox != blank -%}
-              <div class="cards-grid__card-text">{{ block.settings.textbox }}</div>
+              <div class="cards-grid__card-text">{% render 'lpbc-process-earn-rate', content: block.settings.textbox %}</div>
             {%- endif -%}
           </div>
         </div>

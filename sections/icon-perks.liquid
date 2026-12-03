@@ -40,7 +40,15 @@
               >
             {%- endif -%}
           </div>
-          {%- if block.settings.label != blank -%}
+          {%- if block.settings.dynamic_earn_rate -%}
+            <p class="icon-perks__label">
+              {% render 'lpbc-earn-rate',
+                fallback: 'Earn points on every $1 spent',
+                before: 'Earn ',
+                after: ' points for every $1 spent'
+              %}
+            </p>
+          {%- elsif block.settings.label != blank -%}
             <p class="icon-perks__label">{{ block.settings.label }}</p>
           {%- endif -%}
         </div>
@@ -97,6 +105,13 @@
           "id": "icon_asset",
           "label": "Fallback asset filename",
           "info": "Used when Icon is empty, e.g. rewards-perk-shipping.svg"
+        },
+        {
+          "type": "checkbox",
+          "id": "dynamic_earn_rate",
+          "label": "Use live Leat earn rate",
+          "default": false,
+          "info": "Replaces Label with Leat’s points-per-$1 value (neutral fallback until Leat responds)."
         },
         {
           "type": "text",

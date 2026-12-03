@@ -63,7 +63,7 @@
         {%- endif -%}
 
         {%- if section.settings.text != blank -%}
-          <div class="loyalty-popup__text">{{ section.settings.text }}</div>
+          <div class="loyalty-popup__text">{% render 'lpbc-process-earn-rate', content: section.settings.text %}</div>
         {%- endif -%}
 
         <div class="loyalty-popup__actions">
@@ -208,7 +208,7 @@
       "type": "richtext",
       "id": "text",
       "label": "Text",
-      "default": "<p>Sign up free and earn 2 points for every $1 you spend online and at Long Point Brewing Co.</p>"
+      "default": "<p>[[earn_rate:popup]]</p>"
     },
     {
       "type": "image_picker",

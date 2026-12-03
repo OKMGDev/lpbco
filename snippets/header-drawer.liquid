@@ -285,7 +285,7 @@
                   endif
                 -%}
               </a>
-              {%- if customer and settings.leat_enabled -%}
+              {%- if customer and settings.leat_enabled and settings.show_rewards_nav -%}
                 <a
                   href="/pages/rewards?leat-open=rewards"
                   class="menu-drawer__account menu-drawer__rewards link focus-inset h5 medium-hide large-up-hide"

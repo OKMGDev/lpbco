@@ -1056,8 +1056,15 @@
     ]
   },
   {
-    "name": "Leat loyalty",
+    "name": "Loyalty",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_rewards_nav",
+        "label": "Show Rewards link in header",
+        "default": false,
+        "info": "Shows the Rewards icon in the desktop header and the Rewards link in the mobile drawer for logged-in customers. Off until client approval."
+      },
       {
         "type": "checkbox",
         "id": "leat_enabled",

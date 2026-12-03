@@ -129,7 +129,7 @@
               </p>
             {%- when 'textbox' -%}
               <div class="rich-text__textbox rte" {{ block.shopify_attributes }}>
-                {{ block.settings.textbox }}
+                {% render 'lpbc-process-earn-rate', content: block.settings.textbox %}
               </div>
             {%- when 'stamp' -%}
               {%- if block.settings.textbox != blank -%}

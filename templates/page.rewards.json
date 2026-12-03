@@ -54,7 +54,7 @@
         "textbox_signup": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Earn 2 points per $1 and unlock money off your online orders.</p>"
+            "textbox": "<p>[[earn_rate:per_unlock]]</p>"
           }
         },
         "button_signup": {
@@ -94,13 +94,13 @@
         "textbox_how_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Fancy $5, $10 or $20 off your next online order?</p>"
+            "textbox": "<p>Fancy money off your next online order?</p>"
           }
         },
         "textbox_how_2": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Well... all of this can be yours when you sign up to Long Point Rewards and start earning 2 points for every $1 you spend with us!</p><p>It's our way of saying CHEERS for being a valued customer.</p><p>It's as simple at that... we want to reward you, for rewarding us.</p>"
+            "textbox": "<p>Well... all of this can be yours when you sign up to Long Point Rewards and start [[earn_rate:every_with_us]]!</p><p>It's our way of saying CHEERS for being a valued customer.</p><p>It's as simple at that... we want to reward you, for rewarding us.</p>"
           }
         }
       },
@@ -136,7 +136,7 @@
           "type": "card",
           "settings": {
             "title": "Earn points",
-            "textbox": "<p>Earn 2 points for every $1 you spend with us both online and at Long Point Brewing Co.</p>",
+            "textbox": "<p>[[earn_rate:every_online]]</p>",
             "background_color": "#53BCAE",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-earn.svg"
@@ -247,14 +247,15 @@
           "type": "perk",
           "settings": {
             "icon_asset": "rewards-perk-points.svg",
-            "label": "Earn 2 points for every $1 spent"
+            "dynamic_earn_rate": true,
+            "label": "Earn points on every $1 spent"
           }
         },
         "perk_free": {
           "type": "perk",
           "settings": {
             "icon_asset": "rewards-perk-free.svg",
-            "label": "$5, $10 & $20 off rewards"
+            "label": "Money off your online orders"
           }
         },
         "perk_member": {
@@ -287,7 +288,8 @@
           "type": "card",
           "settings": {
             "icon_asset": "rewards-earn-spend.svg",
-            "text": "Earn 2 points for every $1 you spend",
+            "dynamic_earn_rate": true,
+            "text": "Earn points on every $1 you spend",
             "button_label": "Shop now",
             "button_link": "/collections/all",
             "button_style": "button--white"
