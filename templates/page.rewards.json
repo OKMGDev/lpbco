@@ -54,7 +54,7 @@
         "textbox_signup": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Earn 2 points per $1 and unlock free pints and free WA-wide shipping on our craft beers.</p>"
+            "textbox": "<p>Earn 2 points per $1 and unlock money off your online orders.</p>"
           }
         },
         "button_signup": {
@@ -94,7 +94,7 @@
         "textbox_how_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Fancy $5, $10 or $20 off your next online order? How about free shipping within WA to enjoy our award-winning brews at home?</p>"
+            "textbox": "<p>Fancy $5, $10 or $20 off your next online order?</p>"
           }
         },
         "textbox_how_2": {
@@ -221,6 +221,7 @@
       "blocks": {
         "perk_shipping": {
           "type": "perk",
+          "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-shipping.svg",
             "label": "Free shipping within WA"
@@ -228,6 +229,7 @@
         },
         "perk_birthday": {
           "type": "perk",
+          "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-birthday.svg",
             "label": "Birthday moolah to spend with us"
@@ -235,6 +237,7 @@
         },
         "perk_early": {
           "type": "perk",
+          "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-early.svg",
             "label": "Early access to limited releases"
