@@ -624,6 +624,7 @@
     },
     "loyalty_popup": {
       "type": "loyalty-popup",
+      "disabled": true,
       "settings": {
         "eyebrow": "Long Point Rewards",
         "heading": "Earn points. Unlock free pints.",
