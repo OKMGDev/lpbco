@@ -1061,9 +1061,9 @@
       {
         "type": "checkbox",
         "id": "show_rewards_nav",
-        "label": "Show Rewards link in header",
+        "label": "Show Rewards / loyalty publicly",
         "default": false,
-        "info": "Shows the Rewards icon in the desktop header and the Rewards link in the mobile drawer for logged-in customers. Off until client approval."
+        "info": "When off: hides Rewards nav, footer and account links, and redirects /pages/rewards to the homepage. Turn on when loyalty is ready to go public."
       },
       {
         "type": "checkbox",

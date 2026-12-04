@@ -146,7 +146,7 @@
     "blocks": {
       "13668374723836492697": {
         "type": "shopify://apps/leat-unified-loyalty/blocks/leat-sdk/a4b3d2b7-542d-424e-b7f4-602578988f92",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     },
@@ -240,7 +240,8 @@
         }
       }
     },
-    "leat_enabled": true,
+    "show_rewards_nav": false,
+    "leat_enabled": false,
     "leat_intercept_register": true
   },
   "presets": {

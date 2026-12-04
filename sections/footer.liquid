@@ -74,6 +74,9 @@
               {%- for link in section.settings.quick_links_menu.links -%}
                 {%- if link.url contains '/pages/rewards' -%}
                   {%- assign has_rewards_link = true -%}
+                  {%- unless settings.show_rewards_nav -%}
+                    {%- continue -%}
+                  {%- endunless -%}
                 {%- endif -%}
                 <li>
                   <a
@@ -84,16 +87,18 @@
                   </a>
                 </li>
               {%- endfor -%}
-              {%- unless has_rewards_link -%}
-                <li>
-                  <a
-                    href="/pages/rewards"
-                    class="link link--text list-menu__item list-menu__item--link{% if request.path contains '/pages/rewards' %} list-menu__item--active{% endif %}"
-                  >
-                    Rewards
-                  </a>
-                </li>
-              {%- endunless -%}
+              {%- if settings.show_rewards_nav -%}
+                {%- unless has_rewards_link -%}
+                  <li>
+                    <a
+                      href="/pages/rewards"
+                      class="link link--text list-menu__item list-menu__item--link{% if request.path contains '/pages/rewards' %} list-menu__item--active{% endif %}"
+                    >
+                      Rewards
+                    </a>
+                  </li>
+                {%- endunless -%}
+              {%- endif -%}
             </ul>
           </div>
         {%- endif -%}

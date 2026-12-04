@@ -375,6 +375,11 @@ src="https://www.facebook.com/tr?id=1460370429296259&ev=PageView&noscript=1"/>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    {%- if request.path contains '/pages/rewards' and settings.show_rewards_nav != true -%}
+      <script>
+        window.location.replace({{ routes.root_url | json }});
+      </script>
+    {%- endif -%}
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

@@ -100,7 +100,7 @@
               >
                 {{- block.settings.button_label | escape -}}
               </a>
-            {%- else -%}
+            {%- elsif settings.show_rewards_nav -%}
               <a
                 href="/pages/rewards?leat-open=rewards"
                 class="button{% if block.settings.button_style != blank and block.settings.button_style != 'default' %} {{ block.settings.button_style }}{% endif %}"
