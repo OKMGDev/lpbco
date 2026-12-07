@@ -171,6 +171,12 @@
           "settings": {
             "image": "shopify://shop_images/Wall_of_Fame_-_Website_-_1080x1080_1.jpg"
           }
+        },
+        "image_jbcrQE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Wall_of_Fame_-_Website_-_1080x1080_2.png"
+          }
         }
       },
       "block_order": [
@@ -182,7 +188,8 @@
         "image_6",
         "image_7",
         "image_EmPrXb",
-        "image_QghGYL"
+        "image_QghGYL",
+        "image_jbcrQE"
       ],
       "settings": {
         "heading": "Wall of Fame",
