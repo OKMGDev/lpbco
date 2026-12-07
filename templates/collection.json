@@ -40,6 +40,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/68a64ad274359784d6b2d02a5cae201183ab57f8.jpg",
+        "background_video": "",
         "overlay_opacity": 30,
         "banner_type": "inner-pages",
         "auto_rotate": true,
@@ -108,6 +109,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 0,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 0,
         "padding_bottom": 0
@@ -157,6 +159,18 @@
           "settings": {
             "image": "shopify://shop_images/LML_colour.jpg"
           }
+        },
+        "image_EmPrXb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Wall_of_Fame_-_Website_-_1080x1080_f0752f26-64de-4733-aa7f-7cd4b15b7b34.jpg"
+          }
+        },
+        "image_QghGYL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Wall_of_Fame_-_Website_-_1080x1080_1.jpg"
+          }
         }
       },
       "block_order": [
@@ -166,12 +180,14 @@
         "image_4",
         "image_5",
         "image_6",
-        "image_7"
+        "image_7",
+        "image_EmPrXb",
+        "image_QghGYL"
       ],
       "settings": {
         "heading": "Wall of Fame",
         "images_per_page": 4,
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -217,6 +233,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 0,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 0,
         "padding_bottom": 0
