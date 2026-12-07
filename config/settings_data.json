@@ -90,6 +90,9 @@
     "media_shadow_horizontal_offset": 0,
     "media_shadow_vertical_offset": 4,
     "media_shadow_blur": 5,
+    "show_rewards_nav": false,
+    "leat_enabled": false,
+    "leat_intercept_register": true,
     "popup_border_thickness": 1,
     "popup_border_opacity": 10,
     "popup_corner_radius": 0,
@@ -146,8 +149,10 @@
     "blocks": {
       "13668374723836492697": {
         "type": "shopify://apps/leat-unified-loyalty/blocks/leat-sdk/a4b3d2b7-542d-424e-b7f4-602578988f92",
-        "disabled": true,
-        "settings": {}
+        "disabled": false,
+        "settings": {
+          "editor_data": "live"
+        }
       }
     },
     "color_schemes": {
@@ -239,10 +244,7 @@
           "shadow": "#121212"
         }
       }
-    },
-    "show_rewards_nav": false,
-    "leat_enabled": false,
-    "leat_intercept_register": true
+    }
   },
   "presets": {
     "Dawn": {
