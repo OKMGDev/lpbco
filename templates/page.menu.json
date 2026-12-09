@@ -105,10 +105,10 @@
             "desktop_width_percent": 100,
             "button_height": 80,
             "text_size": 24,
-            "button_color": "#52BCAE",
-            "text_color": "#FFFFFF",
+            "button_color": "#52bcae",
+            "text_color": "#ffffff",
             "hover_color": "#373737",
-            "hover_text_color": "#FFFFFF",
+            "hover_text_color": "#ffffff",
             "corner_radius": 0
           },
           "blocks": {}
@@ -161,19 +161,6 @@
     },
     "rich_text_TNpbFq": {
       "type": "rich-text",
-      "blocks": {
-        "button_tLmTPD": {
-          "type": "button",
-          "settings": {
-            "button_label": "View Feed Me Menu",
-            "button_link": "https://cdn.shopify.com/s/files/1/0779/8125/3851/files/FINAL_TAPROOM_MENU_14_e049e7c1-fe5c-4b3f-94a2-5a6d2af8e965.pdf?v=1796799554",
-            "button_style": "default"
-          }
-        }
-      },
-      "block_order": [
-        "button_tLmTPD"
-      ],
       "name": "Rich Text",
       "settings": {
         "custom_class": "",
