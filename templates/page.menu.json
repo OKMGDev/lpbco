@@ -96,6 +96,23 @@
     "179359672376aaa2da": {
       "type": "_blocks",
       "blocks": {
+        "ai_gen_block_c3334ef_MrxaQL": {
+          "type": "ai_gen_block_c3334ef",
+          "name": "Book a table button",
+          "settings": {
+            "button_label": "view feed me menu",
+            "button_link": "https://cdn.shopify.com/s/files/1/0779/8125/3851/files/FINAL_TAPROOM_MENU_14_e049e7c1-fe5c-4b3f-94a2-5a6d2af8e965.pdf?v=1796799554",
+            "desktop_width_percent": 100,
+            "button_height": 80,
+            "text_size": 24,
+            "button_color": "#52BCAE",
+            "text_color": "#FFFFFF",
+            "hover_color": "#373737",
+            "hover_text_color": "#FFFFFF",
+            "corner_radius": 0
+          },
+          "blocks": {}
+        },
         "ai_gen_block_ac90a80_FXDtwT": {
           "type": "ai_gen_block_ac90a80",
           "settings": {
@@ -110,6 +127,7 @@
         }
       },
       "block_order": [
+        "ai_gen_block_c3334ef_MrxaQL",
         "ai_gen_block_ac90a80_FXDtwT"
       ],
       "settings": {}
