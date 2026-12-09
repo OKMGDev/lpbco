@@ -27,6 +27,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/Rectangle_26_2.jpg",
+        "background_video": "",
         "overlay_opacity": 20,
         "banner_type": "inner-pages",
         "auto_rotate": false,
@@ -51,6 +52,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/Bottomless_Brunch-23_1.jpg",
+        "background_video": "",
         "overlay_opacity": 20,
         "banner_type": "inner-pages",
         "auto_rotate": false,
@@ -72,6 +74,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 600,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 80,
         "padding_bottom": 80
@@ -81,6 +84,19 @@
       "type": "_blocks",
       "blocks": {
         "ai_gen_block_ac90a80_aHVmnp": {
+          "type": "ai_gen_block_ac90a80",
+          "settings": {
+            "button_label": "View Feed Me menu",
+            "menu_image": "shopify://shop_images/Feed_Me_Menu.png",
+            "image_alt": "Bottomless brunch menu",
+            "desktop_width_percent": 100,
+            "button_color": "#52bcae",
+            "button_text_color": "#ffffff",
+            "corner_radius": 0
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_ac90a80_xxJFnH": {
           "type": "ai_gen_block_ac90a80",
           "settings": {
             "button_label": "View bottomless brunch menu",
@@ -95,7 +111,8 @@
         }
       },
       "block_order": [
-        "ai_gen_block_ac90a80_aHVmnp"
+        "ai_gen_block_ac90a80_aHVmnp",
+        "ai_gen_block_ac90a80_xxJFnH"
       ],
       "settings": {}
     },
@@ -132,6 +149,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 600,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 80,
         "padding_bottom": 80
