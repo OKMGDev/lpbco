@@ -313,6 +313,12 @@
     if background_video_url == blank
       assign background_video_url = section.settings.background_video | strip
     endif
+    assign background_video_type = 'video/mp4'
+    if background_video_url contains '.mov'
+      assign background_video_type = 'video/quicktime'
+    elsif background_video_url contains '.webm'
+      assign background_video_type = 'video/webm'
+    endif
   -%}
   <div id="Banner-{{ section.id }}" class="banner banner--{{ section.settings.banner_type }}">
     {%- if background_video_url != blank -%}
@@ -328,7 +334,7 @@
           poster="{{ section.settings.background_image | image_url: width: 2000 }}"
         {%- endif -%}
       >
-        <source src="{{ background_video_url }}" type="video/mp4">
+        <source src="{{ background_video_url }}" type="{{ background_video_type }}">
       </video>
     {%- endif -%}
     <div class="banner__content">
@@ -425,7 +431,7 @@
       "type": "text",
       "id": "background_video",
       "label": "Background video URL",
-      "info": "Direct MP4 URL. Used if no Shopify video is selected. Background image remains the fallback/poster."
+      "info": "Direct video URL (MP4 preferred, MOV also supported). Used if no Shopify video is selected. Background image remains the fallback/poster."
     },
     {
       "type": "range",
