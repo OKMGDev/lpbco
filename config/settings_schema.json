@@ -1063,7 +1063,7 @@
         "id": "show_rewards_nav",
         "label": "Show Rewards / loyalty publicly",
         "default": false,
-        "info": "When off: hides Rewards nav, footer and account links, and redirects /pages/rewards to the homepage. Turn on when loyalty is ready to go public."
+        "info": "When off: hides Rewards from nav, footer and account links, and noindexes /pages/rewards. The page stays reachable by direct URL for staff preview. Turn on when loyalty is ready to go public."
       },
       {
         "type": "checkbox",
