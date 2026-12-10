@@ -56,6 +56,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/NixonxLongPoint6.jpg",
+        "background_video_file": "shopify://files/videos/Untitled.mov",
         "background_video": "https://cdn.shopify.com/videos/c/o/v/a88e05556e364a67bf346311c9d53255.mov",
         "overlay_opacity": 25,
         "banner_type": "homepage",
@@ -71,6 +72,7 @@
           "type": "slide",
           "settings": {
             "icon": "shopify://shop_images/Vector_25.svg",
+            "icon_asset": "",
             "text": "Great Beer"
           }
         },
@@ -78,6 +80,7 @@
           "type": "slide",
           "settings": {
             "icon": "shopify://shop_images/Vector_23.svg",
+            "icon_asset": "",
             "text": "Fresh Food"
           }
         },
@@ -85,6 +88,7 @@
           "type": "slide",
           "settings": {
             "icon": "shopify://shop_images/Vector_24.svg",
+            "icon_asset": "",
             "text": "Live events"
           }
         },
@@ -92,6 +96,7 @@
           "type": "slide",
           "settings": {
             "icon": "shopify://shop_images/Group_62.svg",
+            "icon_asset": "",
             "text": "Good Times"
           }
         }
@@ -151,13 +156,13 @@
         "subtitle_UWCe7X": {
           "type": "subtitle",
           "settings": {
-            "subtitle": "We\u2019re Long Point Brewing Co. your new local on the Kennedy Bay foreshore. Cold beer, warm sunsets, salty air. That\u2019s it. No fuss."
+            "subtitle": "We’re Long Point Brewing Co. your new local on the Kennedy Bay foreshore. Cold beer, warm sunsets, salty air. That’s it. No fuss."
           }
         },
         "textbox_KT77mX": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>We\u2019re not trying to reinvent the wheel (or the schooner). We just reckon beer tastes better by the ocean. Come for a pint, stay for the view and maybe even eat something while you\u2019re here.</p>"
+            "textbox": "<p>We’re not trying to reinvent the wheel (or the schooner). We just reckon beer tastes better by the ocean. Come for a pint, stay for the view and maybe even eat something while you’re here.</p>"
           }
         },
         "button_8ny7xf": {
@@ -171,7 +176,7 @@
         "button_gxc6Nc": {
           "type": "button",
           "settings": {
-            "button_label": "See what\u2019s on",
+            "button_label": "See what’s on",
             "button_link": "shopify://pages/events",
             "button_style": "button--sunset"
           }
@@ -235,6 +240,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 1000,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 100,
         "padding_bottom": 100
@@ -285,20 +291,20 @@
         "subtitle_GAFBRf": {
           "type": "subtitle",
           "settings": {
-            "subtitle": "We\u2019re Long Point Brewing Co. \u2014 your new local on the Kennedy Bay foreshore. Cold beer, warm sunsets, salty air. That\u2019s it. No fuss."
+            "subtitle": "We’re Long Point Brewing Co. — your new local on the Kennedy Bay foreshore. Cold beer, warm sunsets, salty air. That’s it. No fuss."
           }
         },
         "textbox_p3mjiP": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>We\u2019re not trying to reinvent the wheel and we just reckon beer tastes better by the ocean.             Come for a pint, stay for the view and maybe even eat something while you\u2019re here.</p>"
+            "textbox": "<p>We’re not trying to reinvent the wheel and we just reckon beer tastes better by the ocean.             Come for a pint, stay for the view and maybe even eat something while you’re here.</p>"
           }
         },
         "button_i49Ghk": {
           "type": "button",
           "disabled": true,
           "settings": {
-            "button_label": "See what\u2019s on",
+            "button_label": "See what’s on",
             "button_link": "shopify://pages/events",
             "button_style": "default"
           }
@@ -327,6 +333,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 1000,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 100,
         "padding_bottom": 100
@@ -480,6 +487,7 @@
       "settings": {
         "custom_class": "",
         "content_max_width": 0,
+        "background_color": "",
         "accent_color": "",
         "padding_top": 0,
         "padding_bottom": 0
