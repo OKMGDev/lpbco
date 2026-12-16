@@ -19,8 +19,8 @@
 {%- endstyle -%}
 
 {%- liquid
-  assign images_per_page = section.settings.images_per_page | default: 4
   assign image_blocks = section.blocks | where: 'type', 'image'
+  assign image_count = image_blocks.size
 -%}
 
 <div
@@ -31,118 +31,114 @@
     {%- if section.settings.heading != blank -%}
       <h2 class="wall-of-fame__title">{{ section.settings.heading }}</h2>
     {%- endif -%}
-
-    <wall-of-fame
-      class="wall-of-fame"
-      data-per-page="{{ images_per_page }}"
-      data-section-id="{{ section.id }}"
-    >
-      <div class="wall-of-fame__grid" data-gallery>
-        {%- if image_blocks.size > 0 -%}
-          {%- for block in image_blocks -%}
-            <div
-              class="wall-of-fame__item"
-              data-gallery-item
-              {% if forloop.index > images_per_page %}
-                hidden
-              {% endif %}
-              {{ block.shopify_attributes }}
-            >
-              {%- if block.settings.image != blank -%}
-                {%- liquid
-                  assign image_alt = block.settings.image.alt | default: section.settings.heading
-                -%}
-                {{
-                  block.settings.image
-                  | image_url: width: 900
-                  | image_tag:
-                    loading: 'lazy',
-                    widths: '300, 450, 600, 750, 900',
-                    sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 50vw',
-                    alt: image_alt,
-                    class: 'wall-of-fame__image'
-                }}
-              {%- else -%}
-                <div class="wall-of-fame__placeholder">
-                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-                </div>
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
-        {%- else -%}
-          <div class="wall-of-fame__empty">
-            <p>Add images in the theme editor to build your Wall of Fame.</p>
-          </div>
-        {%- endif -%}
-      </div>
-
-      {%- if image_blocks.size > images_per_page -%}
-        <div class="wall-of-fame__controls" aria-label="Gallery pagination">
-          <button
-            class="button button--deep-water wall-of-fame__button"
-            type="button"
-            data-prev
-            aria-label="Previous images"
-          >
-            Previous
-          </button>
-          <span class="wall-of-fame__page" data-page aria-live="polite"></span>
-          <button
-            class="button button--deep-water wall-of-fame__button"
-            type="button"
-            data-next
-            aria-label="Next images"
-          >
-            Next
-          </button>
-        </div>
-      {%- endif -%}
-    </wall-of-fame>
   </div>
+
+  {%- if image_count > 0 -%}
+    <div
+      class="wall-of-fame__marquee"
+      data-wall-of-fame-marquee
+      data-image-count="{{ image_count }}"
+    >
+      <div class="swiper wall-of-fame__swiper">
+        <div class="swiper-wrapper">
+          {%- for i in (1..3) -%}
+            {%- for block in image_blocks -%}
+              <div
+                class="swiper-slide"
+                {% if forloop.first and i == 1 %}
+                  {{ block.shopify_attributes }}
+                {% endif %}
+              >
+                <div class="wall-of-fame__item">
+                  {%- if block.settings.image != blank -%}
+                    {%- liquid
+                      assign image_alt = block.settings.image.alt | default: section.settings.heading
+                    -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 900
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '300, 450, 600, 750, 900',
+                        sizes: '280px',
+                        alt: image_alt,
+                        class: 'wall-of-fame__image'
+                    }}
+                  {%- else -%}
+                    <div class="wall-of-fame__placeholder">
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="page-width">
+      <div class="wall-of-fame__empty">
+        <p>Add images in the theme editor to build your Wall of Fame.</p>
+      </div>
+    </div>
+  {%- endif -%}
 </div>
 
-<script>
-  (() => {
-    if (customElements.get('wall-of-fame')) return;
+{%- if image_count > 0 -%}
+  <script>
+    (() => {
+      const root = document.getElementById('WallOfFame-{{ section.id }}');
+      if (!root) return;
 
-    class WallOfFame extends HTMLElement {
-      connectedCallback() {
-        this.items = Array.from(this.querySelectorAll('[data-gallery-item]'));
-        this.previous = this.querySelector('[data-prev]');
-        this.next = this.querySelector('[data-next]');
-        this.pageLabel = this.querySelector('[data-page]');
-        this.perPage = Number(this.dataset.perPage) || 4;
-        this.page = 0;
+      const marquee = root.querySelector('[data-wall-of-fame-marquee]');
+      const swiperEl = root.querySelector('.wall-of-fame__swiper');
+      if (!marquee || !swiperEl) return;
 
-        if (!this.items.length || !this.previous || !this.next) return;
+      const imageCount = Number(marquee.dataset.imageCount) || 1;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        this.previous.addEventListener('click', () => this.showPage(this.page - 1));
-        this.next.addEventListener('click', () => this.showPage(this.page + 1));
-        this.showPage(0);
-      }
+      const initSwiper = () => {
+        if (typeof Swiper === 'undefined' || swiperEl.swiper) return;
 
-      showPage(page) {
-        const pages = Math.ceil(this.items.length / this.perPage);
-        this.page = Math.max(0, Math.min(page, pages - 1));
-
-        this.items.forEach((item, index) => {
-          const start = this.page * this.perPage;
-          const end = start + this.perPage;
-          item.hidden = index < start || index >= end;
+        const swiper = new Swiper(swiperEl, {
+          slidesPerView: 'auto',
+          spaceBetween: 0,
+          loop: true,
+          loopedSlides: imageCount,
+          speed: 8000,
+          allowTouchMove: !reducedMotion,
+          freeMode: reducedMotion ? false : true,
+          freeModeMomentum: false,
+          autoplay: reducedMotion
+            ? false
+            : {
+                delay: 0,
+                disableOnInteraction: false,
+              },
         });
 
-        this.previous.disabled = this.page === 0;
-        this.next.disabled = this.page === pages - 1;
-
-        if (this.pageLabel) {
-          this.pageLabel.textContent = `${this.page + 1} / ${pages}`;
+        if (!reducedMotion && swiper.autoplay) {
+          swiper.wrapperEl.style.transitionTimingFunction = 'linear';
         }
-      }
-    }
+      };
 
-    customElements.define('wall-of-fame', WallOfFame);
-  })();
-</script>
+      const run = () => {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initSwiper, { once: true });
+        } else {
+          initSwiper();
+        }
+      };
+
+      run();
+
+      document.addEventListener('shopify:section:load', (event) => {
+        if (event.target.contains(root)) initSwiper();
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -155,15 +151,6 @@
       "id": "heading",
       "label": "Heading",
       "default": "Wall of Fame"
-    },
-    {
-      "type": "range",
-      "id": "images_per_page",
-      "min": 2,
-      "max": 8,
-      "step": 1,
-      "label": "Images per page",
-      "default": 4
     },
     {
       "type": "header",

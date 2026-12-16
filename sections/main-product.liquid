@@ -110,10 +110,23 @@
               </li>
               <li class="breadcrumbs__item breadcrumbs__item--separator">></li>
 
-              {%- if product.collections.size > 0 -%}
-                {%- assign first_collection = product.collections.first -%}
+              {%- liquid
+                assign breadcrumb_collection = nil
+                for collection in product.collections
+                  assign collection_handle = collection.handle | downcase
+                  assign collection_title = collection.title | strip | downcase
+                  if collection_handle != 'all' and collection_title != 'all'
+                    assign breadcrumb_collection = collection
+                    break
+                  endif
+                endfor
+                if breadcrumb_collection == nil and product.collections.size > 0
+                  assign breadcrumb_collection = product.collections.first
+                endif
+              -%}
+              {%- if breadcrumb_collection != nil -%}
                 <li class="breadcrumbs__item">
-                  <a href="{{ first_collection.url }}" class="breadcrumbs__link">{{ first_collection.title }}</a>
+                  <a href="{{ breadcrumb_collection.url }}" class="breadcrumbs__link">{{ breadcrumb_collection.title }}</a>
                 </li>
                 <li class="breadcrumbs__item breadcrumbs__item--separator">></li>
               {%- endif -%}

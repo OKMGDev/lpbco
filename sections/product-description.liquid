@@ -12,19 +12,29 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign alcohol_percentage = product.metafields.custom.alcohol_percentage
+  assign flavour = product.metafields.custom.flavour
+  assign country = product.metafields.custom.country
+  assign brewery = product.metafields.custom.brewery
+  assign size = product.metafields.custom.size
+  assign has_product_meta = false
+  if alcohol_percentage != blank or flavour != blank or country != blank or brewery != blank or size != blank
+    assign has_product_meta = true
+  endif
+  assign description_plain = product.description | strip_html | strip
+  assign show_product_description_section = false
+  if has_product_meta or description_plain.size > 120
+    assign show_product_description_section = true
+  endif
+-%}
+
+{%- if show_product_description_section -%}
 <div class="product-description-section section-{{ section.id }}-padding" id="ProductDescription-{{ section.id }}">
   <div class="page-width">
     <h2 class="product-description__heading">Product Description</h2>
 
     <div class="product-description__content-wrapper">
-      {%- liquid
-        assign alcohol_percentage = product.metafields.custom.alcohol_percentage
-        assign flavour = product.metafields.custom.flavour
-        assign country = product.metafields.custom.country
-        assign brewery = product.metafields.custom.brewery
-        assign size = product.metafields.custom.size
-      -%}
-
       {%- if alcohol_percentage != blank
         or flavour != blank
         or country != blank
@@ -78,6 +88,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
