@@ -68,53 +68,6 @@
         "padding_bottom": 36
       }
     },
-    "rich_text_THzqLt": {
-      "type": "rich-text",
-      "blocks": {
-        "title_aMiwh4": {
-          "type": "title",
-          "settings": {
-            "title": "",
-            "title_size": "bigger"
-          }
-        },
-        "subtitle_7RLYAf": {
-          "type": "subtitle",
-          "settings": {
-            "subtitle": ""
-          }
-        },
-        "textbox_7PUjhk": {
-          "type": "textbox",
-          "settings": {
-            "textbox": ""
-          }
-        },
-        "button_DPkC74": {
-          "type": "button",
-          "settings": {
-            "button_label": "",
-            "button_link": "",
-            "button_style": "default"
-          }
-        }
-      },
-      "block_order": [
-        "title_aMiwh4",
-        "subtitle_7RLYAf",
-        "textbox_7PUjhk",
-        "button_DPkC74"
-      ],
-      "name": "Rich Text",
-      "settings": {
-        "custom_class": "",
-        "content_max_width": 0,
-        "background_color": "",
-        "accent_color": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "wall_of_fame": {
       "type": "wall-of-fame",
       "blocks": {
@@ -198,61 +151,12 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
-    },
-    "rich_text_Dtbkmg": {
-      "type": "rich-text",
-      "blocks": {
-        "title_mFwWwW": {
-          "type": "title",
-          "settings": {
-            "title": "",
-            "title_size": "bigger"
-          }
-        },
-        "subtitle_KMJpV6": {
-          "type": "subtitle",
-          "settings": {
-            "subtitle": ""
-          }
-        },
-        "textbox_Lc47bK": {
-          "type": "textbox",
-          "settings": {
-            "textbox": ""
-          }
-        },
-        "button_D7CtWF": {
-          "type": "button",
-          "settings": {
-            "button_label": "",
-            "button_link": "",
-            "button_style": "default"
-          }
-        }
-      },
-      "block_order": [
-        "title_mFwWwW",
-        "subtitle_KMJpV6",
-        "textbox_Lc47bK",
-        "button_D7CtWF"
-      ],
-      "name": "Rich Text",
-      "settings": {
-        "custom_class": "",
-        "content_max_width": 0,
-        "background_color": "",
-        "accent_color": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
     }
   },
   "order": [
     "banner",
     "image_banner_HBha69",
     "product-grid",
-    "rich_text_THzqLt",
-    "wall_of_fame",
-    "rich_text_Dtbkmg"
+    "wall_of_fame"
   ]
 }
