@@ -47,14 +47,14 @@
         "title_signup": {
           "type": "title",
           "settings": {
-            "title": "sign up for <span class=\"text-bg green\">long point rewards</span>",
+            "title": "become a <span class=\"text-bg green\">long point local</span>",
             "title_size": "smaller"
           }
         },
         "textbox_signup": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>[[earn_rate:per_unlock]]</p>"
+            "textbox": "<p>Earn Long Points for every dollar you spend in the venue or online.</p>"
           }
         },
         "button_signup": {
@@ -94,13 +94,13 @@
         "textbox_how_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Fancy money off your next online order?</p>"
+            "textbox": "<p>Fancy money back on your next round, feed or online order?</p>"
           }
         },
         "textbox_how_2": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Well... all of this can be yours when you sign up to Long Point Rewards and start [[earn_rate:every_with_us]]!</p><p>It's our way of saying CHEERS for being a valued customer.</p><p>It's as simple at that... we want to reward you, for rewarding us.</p>"
+            "textbox": "<p>Become a Long Point Local and earn Long Points whenever you spend at our venue or online.</p><p>It's our way of saying cheers for backing a local — redeem your points for money off in venue or online.</p><p>Simple as that: we want to reward you, for rewarding us.</p>"
           }
         }
       },
@@ -125,8 +125,8 @@
         "card_signup": {
           "type": "card",
           "settings": {
-            "title": "Sign up for free",
-            "textbox": "<p>Sign up with your email address, plus earn extra points when you complete your profile in your account, including your date of birth and gender.</p>",
+            "title": "Free to sign up",
+            "textbox": "<p>Sign up with your email and include your DOB to receive a free pint on your birthday.</p>",
             "background_color": "#53BCAE",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-signup.svg"
@@ -135,8 +135,8 @@
         "card_earn": {
           "type": "card",
           "settings": {
-            "title": "Earn points",
-            "textbox": "<p>[[earn_rate:every_online]]</p>",
+            "title": "Earn Long Points",
+            "textbox": "<p>Earn Long Points for every dollar you spend at our venue or online.</p>",
             "background_color": "#53BCAE",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-earn.svg"
@@ -145,8 +145,8 @@
         "card_rewarded": {
           "type": "card",
           "settings": {
-            "title": "Get rewarded",
-            "textbox": "<p>Use your points to redeem Long Point Rewards online or at Long Point Brewing Co.</p>",
+            "title": "Your Rewards",
+            "textbox": "<p>Use your Long Points for money off your orders in venue or online.</p>",
             "background_color": "#53BCAE",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-reward.svg"
@@ -166,8 +166,7 @@
       "block_order": [
         "card_signup",
         "card_earn",
-        "card_rewarded",
-        "card_upgrade"
+        "card_rewarded"
       ],
       "name": "Cards Grid",
       "settings": {
@@ -184,27 +183,20 @@
         "title_perks": {
           "type": "title",
           "settings": {
-            "title": "WHAT ARE<br>THESE <span class=\"text-bg green\">PERKS</span> THEN?",
+            "title": "LONG POINT <span class=\"text-bg green\">PERKS</span>",
             "title_size": "smaller"
           }
         },
         "textbox_perks_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Get ready for a steady flow of good times, top-notch perks and award-winning brews!</p>"
-          }
-        },
-        "textbox_perks_2": {
-          "type": "textbox",
-          "settings": {
-            "textbox": "<p>Oh, and you can forget the spam, our emails will be as legendary as our brews \u2013 memorable and totally worth your time!</p>"
+            "textbox": "<p>Once you are signed up, you can start earning money back for all your purchases at our venue or online. Drink a pint? Money back! Order a pizza? Money back! Sunset dinner date with your significant other? Money back! Start earning immediately.</p>"
           }
         }
       },
       "block_order": [
         "title_perks",
-        "textbox_perks_1",
-        "textbox_perks_2"
+        "textbox_perks_1"
       ],
       "name": "Rich Text",
       "settings": {
@@ -218,6 +210,7 @@
     },
     "icon_perks": {
       "type": "icon-perks",
+      "disabled": true,
       "blocks": {
         "perk_shipping": {
           "type": "perk",
@@ -283,6 +276,7 @@
     },
     "earn_points": {
       "type": "earn-points",
+      "disabled": true,
       "blocks": {
         "card_spend": {
           "type": "card",
@@ -555,8 +549,8 @@
             "tier": "",
             "show_level_label": false,
             "reward": "$5 OFF",
-            "reward_note": "(Online only)",
-            "points": "400",
+            "reward_note": "In Venue or Online",
+            "points": "50",
             "background": "#C6968B",
             "text_color": "#373737"
           }
@@ -567,8 +561,8 @@
             "tier": "",
             "show_level_label": false,
             "reward": "$10 OFF",
-            "reward_note": "(Online only)",
-            "points": "800",
+            "reward_note": "In Venue or Online",
+            "points": "100",
             "background": "#C6968B",
             "text_color": "#373737"
           }
@@ -579,8 +573,8 @@
             "tier": "",
             "show_level_label": false,
             "reward": "$20 OFF",
-            "reward_note": "(Online only)",
-            "points": "1600",
+            "reward_note": "In Venue or Online",
+            "points": "200",
             "background": "#C6968B",
             "text_color": "#373737"
           }
@@ -605,6 +599,7 @@
     },
     "newsletter_card": {
       "type": "newsletter-card",
+      "disabled": true,
       "blocks": {
         "heading": {
           "type": "heading",
