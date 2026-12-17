@@ -26,6 +26,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/NixonxLongPoint71.jpg",
+        "background_video": "",
         "overlay_opacity": 30,
         "banner_type": "inner-pages",
         "auto_rotate": false,
@@ -113,7 +114,7 @@
       "settings": {
         "custom_class": "rewards-how-it-works",
         "content_max_width": 820,
-        "background_color": "#F0E7D8",
+        "background_color": "#f0e7d8",
         "accent_color": "",
         "padding_top": 100,
         "padding_bottom": 36
@@ -127,7 +128,7 @@
           "settings": {
             "title": "Free to sign up",
             "textbox": "<p>Sign up with your email and include your DOB to receive a free pint on your birthday.</p>",
-            "background_color": "#53BCAE",
+            "background_color": "#53bcae",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-signup.svg"
           }
@@ -137,7 +138,7 @@
           "settings": {
             "title": "Earn Long Points",
             "textbox": "<p>Earn Long Points for every dollar you spend at our venue or online.</p>",
-            "background_color": "#53BCAE",
+            "background_color": "#53bcae",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-earn.svg"
           }
@@ -147,19 +148,9 @@
           "settings": {
             "title": "Your Rewards",
             "textbox": "<p>Use your Long Points for money off your orders in venue or online.</p>",
-            "background_color": "#53BCAE",
+            "background_color": "#53bcae",
             "text_color": "#ffffff",
             "bg_icon_asset": "rewards-step-reward.svg"
-          }
-        },
-        "card_upgrade": {
-          "type": "card",
-          "settings": {
-            "title": "Upgrade",
-            "textbox": "<p>Advance to the next Long Point Tier for even more legendary benefits.</p>",
-            "background_color": "#53BCAE",
-            "text_color": "#ffffff",
-            "bg_icon_asset": "rewards-step-upgrade.svg"
           }
         }
       },
@@ -170,9 +161,10 @@
       ],
       "name": "Cards Grid",
       "settings": {
-        "background_color": "#F0E7D8",
-        "card_background_color": "#53BCAE",
+        "background_color": "#f0e7d8",
+        "card_background_color": "#53bcae",
         "card_text_color": "#ffffff",
+        "columns_desktop": "3",
         "padding_top": 36,
         "padding_bottom": 100
       }
@@ -205,18 +197,18 @@
         "background_color": "#ffffff",
         "accent_color": "",
         "padding_top": 100,
-        "padding_bottom": 40
+        "padding_bottom": 100
       }
     },
     "icon_perks": {
       "type": "icon-perks",
-      "disabled": true,
       "blocks": {
         "perk_shipping": {
           "type": "perk",
           "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-shipping.svg",
+            "dynamic_earn_rate": false,
             "label": "Free shipping within WA"
           }
         },
@@ -225,6 +217,7 @@
           "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-birthday.svg",
+            "dynamic_earn_rate": false,
             "label": "Birthday moolah to spend with us"
           }
         },
@@ -233,6 +226,7 @@
           "disabled": true,
           "settings": {
             "icon_asset": "rewards-perk-early.svg",
+            "dynamic_earn_rate": false,
             "label": "Early access to limited releases"
           }
         },
@@ -248,6 +242,7 @@
           "type": "perk",
           "settings": {
             "icon_asset": "rewards-perk-free.svg",
+            "dynamic_earn_rate": false,
             "label": "Money off your online orders"
           }
         },
@@ -255,6 +250,7 @@
           "type": "perk",
           "settings": {
             "icon_asset": "rewards-perk-member.svg",
+            "dynamic_earn_rate": false,
             "label": "Member only deals"
           }
         }
@@ -267,6 +263,7 @@
         "perk_free",
         "perk_member"
       ],
+      "disabled": true,
       "name": "Icon Perks",
       "settings": {
         "background_color": "#ffffff",
@@ -276,7 +273,6 @@
     },
     "earn_points": {
       "type": "earn-points",
-      "disabled": true,
       "blocks": {
         "card_spend": {
           "type": "card",
@@ -293,6 +289,7 @@
           "type": "card",
           "settings": {
             "icon_asset": "rewards-earn-member.svg",
+            "dynamic_earn_rate": false,
             "text": "Become a member",
             "button_label": "Become a member",
             "button_link": "/pages/rewards?leat-open=signup",
@@ -303,6 +300,7 @@
           "type": "card",
           "settings": {
             "icon_asset": "rewards-earn-newsletter.svg",
+            "dynamic_earn_rate": false,
             "text": "Subscribe to our newsletter",
             "button_label": "Subscribe",
             "button_link": "/pages/contact?tab=newsletter#tab-newsletter",
@@ -313,6 +311,7 @@
           "type": "card",
           "settings": {
             "icon_asset": "rewards-earn-like.svg",
+            "dynamic_earn_rate": false,
             "text": "Like @longpointbrewingco",
             "button_label": "Like",
             "button_link": "https://www.facebook.com/longpointbrewingco",
@@ -323,6 +322,7 @@
           "type": "card",
           "settings": {
             "icon_asset": "rewards-earn-follow.svg",
+            "dynamic_earn_rate": false,
             "text": "Follow @longpointbrewingco",
             "button_label": "Follow",
             "button_link": "https://www.instagram.com/longpointbrewingco",
@@ -337,12 +337,13 @@
         "card_like",
         "card_follow"
       ],
+      "disabled": true,
       "name": "Earn Points",
       "settings": {
         "title": "EARN  <span class=\"text-bg green\">POINTS</span>",
-        "background_color": "#FBAE47",
+        "background_color": "#fbae47",
         "text_color": "#373737",
-        "card_background_color": "#F0E7D8",
+        "card_background_color": "#f0e7d8",
         "image_left_asset": "rewards-leaf-left.svg",
         "image_right_asset": "rewards-leaf-right.svg",
         "padding_top": 100,
@@ -392,7 +393,6 @@
     },
     "rich_text_tiers_intro": {
       "type": "rich-text",
-      "disabled": true,
       "blocks": {
         "textbox_tiers": {
           "type": "textbox",
@@ -420,6 +420,7 @@
         "subtitle_tiers",
         "button_join"
       ],
+      "disabled": true,
       "name": "Rich Text",
       "settings": {
         "custom_class": "",
@@ -437,27 +438,27 @@
           "type": "tier",
           "settings": {
             "title": "Bronze member",
-            "header_background": "#C6968B",
-            "header_text_color": "#FFFFFF",
-            "column_tint": "#C6968B"
+            "header_background": "#c6968b",
+            "header_text_color": "#ffffff",
+            "column_tint": "#c6968b"
           }
         },
         "tier_silver": {
           "type": "tier",
           "settings": {
             "title": "Silver member",
-            "header_background": "#F0E7D8",
+            "header_background": "#f0e7d8",
             "header_text_color": "#000000",
-            "column_tint": "#F0E7D8"
+            "column_tint": "#f0e7d8"
           }
         },
         "tier_gold": {
           "type": "tier",
           "settings": {
             "title": "Gold member",
-            "header_background": "#FBAE47",
+            "header_background": "#fbae47",
             "header_text_color": "#000000",
-            "column_tint": "#FBAE47"
+            "column_tint": "#fbae47"
           }
         },
         "tier_platinum": {
@@ -465,7 +466,7 @@
           "settings": {
             "title": "Platinum member",
             "header_background": "#252831",
-            "header_text_color": "#FFFFFF",
+            "header_text_color": "#ffffff",
             "column_tint": "#252831"
           }
         },
@@ -551,7 +552,7 @@
             "reward": "$5 OFF",
             "reward_note": "In Venue or Online",
             "points": "50",
-            "background": "#C6968B",
+            "background": "#c6968b",
             "text_color": "#373737"
           }
         },
@@ -563,7 +564,7 @@
             "reward": "$10 OFF",
             "reward_note": "In Venue or Online",
             "points": "100",
-            "background": "#C6968B",
+            "background": "#c6968b",
             "text_color": "#373737"
           }
         },
@@ -575,7 +576,7 @@
             "reward": "$20 OFF",
             "reward_note": "In Venue or Online",
             "points": "200",
-            "background": "#C6968B",
+            "background": "#c6968b",
             "text_color": "#373737"
           }
         }
@@ -599,12 +600,11 @@
     },
     "newsletter_card": {
       "type": "newsletter-card",
-      "disabled": true,
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "wow ! you\u2019re a scrolling machine !"
+            "heading": "wow ! you’re a scrolling machine !"
           }
         },
         "paragraph": {
@@ -626,12 +626,13 @@
         "paragraph",
         "email_form"
       ],
+      "disabled": true,
       "name": "Newsletter Card",
       "settings": {
-        "section_background": "#FFFFFF",
-        "shell_background": "#B6DFE9",
-        "card_background": "#53BCAE",
-        "text_color": "#FFFFFF",
+        "section_background": "#ffffff",
+        "shell_background": "#b6dfe9",
+        "card_background": "#53bcae",
+        "text_color": "#ffffff",
         "decor_asset_1": "rewards-cta-leaf-1.svg",
         "decor_asset_2": "rewards-cta-leaf-2.svg",
         "decor_asset_3": "rewards-cta-leaf-3.svg",
