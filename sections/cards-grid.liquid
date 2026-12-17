@@ -25,7 +25,7 @@
 
 <div class="cards-grid-section section-{{ section.id }}-padding" id="CardsGrid-{{ section.id }}">
   <div class="page-width">
-    <div class="cards-grid__container">
+    <div class="cards-grid__container cards-grid__container--cols-{{ section.settings.columns_desktop }}">
       {%- for block in section.blocks -%}
         {%- liquid
           assign card_bg = section.settings.card_background_color
@@ -110,6 +110,30 @@
       "id": "card_text_color",
       "label": "Card text",
       "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "4"
     },
     {
       "type": "header",
