@@ -95,7 +95,7 @@
         "textbox_how_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Fancy money back on your next round, feed or online order?</p>"
+            "textbox": "<p>Fancy money back on your next round, meal or online order?</p>"
           }
         },
         "textbox_how_2": {
