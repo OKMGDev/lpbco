@@ -101,7 +101,7 @@
         "textbox_how_2": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Become a Long Point Local and earn Long Points whenever you spend at our venue or online.</p><p>It's our way of saying cheers for backing a local — redeem your points for money off in venue or online.</p><p>Simple as that: we want to reward you, for rewarding us.</p>"
+            "textbox": "<p>Become a Long Point Local and earn Long Points whenever you spend at our venue or online.</p><p>It's our way of saying cheers for choosing to visit us.&nbsp;</p><p>You can redeem your points for money off in venue or online.</p><p>Cheers to that!</p>"
           }
         }
       },
@@ -182,7 +182,7 @@
         "textbox_perks_1": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Once you are signed up, you can start earning money back for all your purchases at our venue or online. Drink a pint? Money back! Order a pizza? Money back! Sunset dinner date with your significant other? Money back! Start earning immediately.</p>"
+            "textbox": "<p>Once you are signed up, you can start earning money back for all your purchases at our venue or online.&nbsp;</p><p>Drink a pint? Money back! Order a pizza? Money back! Sunset dinner date with your significant other? Money back!&nbsp;</p><p>Start earning immediately.</p>"
           }
         }
       },
