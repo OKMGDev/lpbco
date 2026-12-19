@@ -101,7 +101,7 @@
         "textbox_how_2": {
           "type": "textbox",
           "settings": {
-            "textbox": "<p>Become a Long Point Local and earn Long Points whenever you spend at our venue or online.</p><p>It's our way of saying cheers for choosing to visit us.&nbsp;</p><p>You can redeem your points for money off in venue or online.</p><p>Cheers to that!</p>"
+            "textbox": "<p>Become a Long Point Local and earn Long Points whenever you spend at our venue or online.</p><p>It's our way of saying cheers to you for choosing to visit us.&nbsp;</p><p>You can redeem your points for money off in venue or online.</p><p>Cheers to that!</p>"
           }
         }
       },
