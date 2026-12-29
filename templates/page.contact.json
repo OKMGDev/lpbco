@@ -26,6 +26,7 @@
       "settings": {
         "background_type": "single",
         "background_image": "shopify://shop_images/WEBSITE_BANNER_7.png",
+        "background_video": "",
         "overlay_opacity": 30,
         "banner_type": "inner-pages",
         "auto_rotate": false,
@@ -71,6 +72,16 @@
             "link_label": ""
           }
         },
+        "contact_item_7W9XFU": {
+          "type": "contact_item",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_34.svg",
+            "title": "Phone",
+            "textbox": "<p>08 9468 2242</p>",
+            "link": "mailto:bookings@longpointbrewingco.com.au",
+            "link_label": ""
+          }
+        },
         "contact_item_NaDUtr": {
           "type": "contact_item",
           "disabled": true,
@@ -93,6 +104,7 @@
         "map_WNznHk",
         "contact_item_bQyTT3",
         "contact_item_B4G7Fi",
+        "contact_item_7W9XFU",
         "contact_item_NaDUtr",
         "social_links_yPwb7U"
       ],
